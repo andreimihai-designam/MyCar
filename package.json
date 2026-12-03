@@ -1,22 +1,42 @@
 {
   "name": "jarvis-auto",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
   "type": "module",
   "scripts": {
     "dev": "vite --host 127.0.0.1",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview --host 127.0.0.1",
-    "check": "eslint . && tsc --noEmit"
+    "check": "eslint . && tsc --noEmit",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "format": "prettier --write src tests *.ts *.js"
   },
   "devDependencies": {
-    "vite": "8.4.1",
-    "typescript": "6.0.3",
-    "tailwindcss": "4.3.5",
-    "@tailwindcss/vite": "4.3.5",
-    "eslint": "10.16.0",
-    "typescript-eslint": "8.74.0",
+    "@axe-core/playwright": "4.14.1",
     "@eslint/js": "10.0.1",
-    "globals": "17.15.0"
+    "@playwright/test": "1.65.2",
+    "@tailwindcss/vite": "4.3.5",
+    "@types/node": "26.6.11",
+    "eslint": "10.16.0",
+    "fake-indexeddb": "6.2.8",
+    "globals": "17.15.0",
+    "prettier": "3.10.2",
+    "tailwindcss": "4.3.5",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.74.0",
+    "vite": "8.4.1",
+    "vite-plugin-pwa": "2.0.0",
+    "vitest": "5.1.2"
+  },
+  "dependencies": {
+    "@fontsource/inter": "5.3.0",
+    "@fontsource/jetbrains-mono": "5.3.0",
+    "dexie": "4.4.7",
+    "zod": "4.6.7"
+  },
+  "overrides": {
+    "glob": "15.0.0",
+    "minimatch": "11.0.10"
   }
 }

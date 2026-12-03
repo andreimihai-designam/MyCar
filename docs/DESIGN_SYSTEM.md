@@ -1,5 +1,9 @@
-# Obsidian design system
-Background #0B0D10; surface #15191F; border #252B33; silver #C0C7D1; text #F4F5F7; secondary #8993A2; success #34C759; warning #FFB020; critical #FF453A.
-8px spacing; 12–16px cards; minimum 44px controls; mobile bottom navigation and desktop sidebar; safe area insets and visible focus. Reduced-motion overrides.
-Inter and JetBrains Mono are desired, with system fallbacks until locally bundled fonts are introduced; no runtime font CDN. Never encode state through color alone.
-Empty, loading, error, offline and success states must reflect actual behavior. No artificial vehicle metrics.
+# Design Obsidian
+
+Fundal #0B0D10; suprafață #15191F; bordură #252B33; argintiu #C0C7D1; text #F4F5F7; text secundar #8993A2, cu #A3ADBA pentru conținut secundar important; succes #34C759; avertizare #FFB020; critic #FF453A.
+
+Inter și JetBrains Mono sunt incluse local prin @fontsource, fără CDN. Spațiere pe grilă de 8 px, carduri 12–16 px, controale de minimum 44 px, focus vizibil, dialog nativ modal cu Escape, etichete asociate, skip link și suport reduced-motion.
+
+Desktop: sidebar, selector vehicul, conținut și notificări. Telefon: selector, navigare principală inferioară, module suplimentare derulabile orizontal, safe-area inferioară. Formularele devin o singură coloană pe ecrane înguste.
+
+Stările de eroare, gol, offline și salvare au mesaje explicite. Nu există date demonstrative la pornire. Calculele și observațiile manuale sunt etichetate separat. Axe automat completează verificările funcționale, fără a înlocui auditul manual complet WCAG.

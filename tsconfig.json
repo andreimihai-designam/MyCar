@@ -12,10 +12,15 @@
     "noEmit": true,
     "skipLibCheck": true,
     "noUnusedLocals": true,
-    "noUnusedParameters": true
+    "noUnusedParameters": true,
+    "types": [
+      "node",
+      "vite/client"
+    ]
   },
   "include": [
     "src",
-    "vite.config.ts"
+    "tests",
+    "*.ts"
   ]
 }

@@ -10,3 +10,5 @@ Never invent diagnoses, readings, manufacturer intervals, component lifespan or 
 Full-to-full consumption includes intervening partial fills. Prevent linked-expense duplication. Earliest time/mileage maintenance threshold wins.
 Mobile-first Obsidian UI, keyboard support, visible focus, 44px targets, safe areas, reduced motion and WCAG AA target.
 Run lint, TypeScript, relevant unit/integration/E2E checks and production build; review responsive UI, accessibility and security. Report unavailable checks honestly. Maintain all required docs.
+
+User authorization update: all remaining phases approved in this chat; proceed through implementation, validation and GitHub publication without intermediate phase approval requests. Local-only architecture remains in force.

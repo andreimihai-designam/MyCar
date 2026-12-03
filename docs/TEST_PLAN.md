@@ -1,5 +1,10 @@
-# Test plan
-Phase 01: ESLint, TypeScript strict, production build, dependency audit, shell navigation/empty state and responsive browser checks when available. No vehicle calculation tests until calculations exist.
-Later phases: unit tests for full-to-full intervals, integer money and Bucharest dates; Dexie integration tests for transaction rollback, migration, deletion and quota errors; Playwright CRUD, vehicle isolation, history, attachment, backup/restore and offline flows.
-Responsive coverage: desktop 1440px, phone 390px and narrow 320px, keyboard, reduced motion and screen-reader labels. Physical iPhone install/offline behavior must be checked before claiming iPhone support verified.
-Security: malicious import/attachments, XSS, export injection and no runtime external requests. Cloud cross-user tests no longer apply to local-only scope.
+# Plan QA
+
+npm run check: ESLint și TypeScript strict.
+npm test: Vitest + fake-indexeddb — calcule precise, plin–plin, luni/DST, validare, tranzacții, izolarea vehiculelor, revizii, ștergere, backup/conflicte, fișiere false, service confirmat și reguli JARVIS.
+npm run build: producție Vite și precache Workbox.
+npm run test:e2e: Playwright cu profiluri izolate la 1440×1000, 390×844 și 320×740. CRUD, XSS, alimentare/cheltuieli, documente/service/lichide/anvelope, transfer backup, fișier privat, validare kilometraj, accesibilitate axe și reîncărcare offline.
+
+Nu rula teste cu datele utilizatorului. Nu publica test-results sau backupuri. Build-ul public este blocat de verificările CI.
+
+Limite: testele locale folosesc Chrome pe Windows; CI folosește Chromium pe Linux. iPhone Safari fizic, instalarea reală și un cititor de ecran nu au fost validate automat. WCAG AA este ținta, nu o certificare.
