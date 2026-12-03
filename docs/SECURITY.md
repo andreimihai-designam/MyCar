@@ -1,0 +1,5 @@
+# Security strategy
+No backend, auth or privileged keys. Public repository contains source only. No runtime third-party calls, telemetry, remote fonts or vehicle APIs.
+Local data is accessible to the browser profile and is not encrypted by application login. OS device security is the first boundary. XSS prevention uses textContent and typed DOM operations rather than user-supplied HTML.
+Phase 02 must validate all writes/imports and transaction boundaries. Attachments restricted to PDF/JPEG/PNG with size, type and content checks; never execute imported content. Exports contain personal data and need deliberate user action. Restore previews and confirmation before replacement, with recoverable backup.
+Dependency audit and production build required. HTTPS for hosted PWA; localhost for development. No push infrastructure in this architecture. Test malicious imports, CSV formula injection, unsafe filenames, quota failures, transaction rollback and shared-device implications in their owning phases.

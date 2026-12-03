@@ -1,0 +1,22 @@
+{
+  "name": "jarvis-auto",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "check": "eslint . && tsc --noEmit"
+  },
+  "devDependencies": {
+    "vite": "8.4.1",
+    "typescript": "6.0.3",
+    "tailwindcss": "4.3.5",
+    "@tailwindcss/vite": "4.3.5",
+    "eslint": "10.16.0",
+    "typescript-eslint": "8.74.0",
+    "@eslint/js": "10.0.1",
+    "globals": "17.15.0"
+  }
+}
