@@ -22,3 +22,6 @@ npm run dev
 Open http://127.0.0.1:5173/MyCar/
 npm run check
 npm run build
+
+## GitHub Pages deployment correction
+Pages was serving the source main branch using legacy publishing. Switched Pages build_type to workflow and added .github/workflows/deploy-pages.yml. Local npm run check and npm run build passed. GitHub Actions run 47185448266 completed successfully for commit 510c238. Public browser verification confirmed the rendered Obsidian interface at https://andreimihai-designam.github.io/MyCar/ after deployment. Only the production dist artifact is published. Future main pushes build and deploy automatically. No Phase 02 application features added.
