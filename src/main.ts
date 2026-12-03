@@ -935,6 +935,32 @@ function openForm(kind: string, row?: Entity) {
       .map((x) => "<option>" + e(x) + "</option>")
       .join("") +
     "</datalist></form>";
+  if (kind === "vehicles" && !row) {
+    const preset = document.createElement("button");
+    preset.type = "button";
+    preset.textContent = "Completează Golf VI (opțional)";
+    preset.addEventListener("click", () => {
+      const values = {
+        brand: "Volkswagen",
+        model: "Golf",
+        generation: "VI",
+        year: "2012",
+        engine: "1.6 TDI",
+        hp: "105",
+        fuel: "Diesel",
+        transmission: "Manuală",
+        notes:
+          "Referință istorică: aproximativ 195.000 km în iulie 2026. Nu reprezintă kilometrajul actual.",
+      };
+      for (const [key, value] of Object.entries(values)) {
+        const input = dialog.querySelector<
+          HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement
+        >('[name="' + key + '"]');
+        if (input && !input.value) input.value = value;
+      }
+    });
+    dialog.querySelector(".dialog-heading")!.after(preset);
+  }
   document.body.append(dialog);
   const close = () => {
     dialog.close();
@@ -1131,7 +1157,7 @@ function bind() {
       if (replace) {
         download(
           "jarvis-auto-inainte-restaurare-" + today() + ".backup.json",
-          JSON.stringify(await snapshot()),
+          await exportBackup(),
         );
         if (
           !confirm(

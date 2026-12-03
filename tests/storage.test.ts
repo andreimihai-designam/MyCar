@@ -199,3 +199,77 @@ it("requires explicit service confirmation and rolls back linked writes", async 
   expect(await db.records("service_records").count()).toBe(0);
   expect(await db.records("expenses").count()).toBe(0);
 });
+
+it("validates a full multi-module backup with service and seasonal history", async () => {
+  const v = await vehicle();
+  const t = await save(
+    "maintenance_tasks",
+    {
+      name: "Ulei motor",
+      lastDate: "2026-01-01",
+      lastOdometer: "1000",
+      intervalKm: "10000",
+    },
+    v.id,
+  );
+  await save(
+    "service_records",
+    {
+      date: "2026-02-01",
+      odometer: "2000",
+      description: "Revizie",
+      partsCost: "100",
+      taskId: t.id,
+    },
+    v.id,
+    undefined,
+    [],
+    true,
+  );
+  await save(
+    "fuel_logs",
+    {
+      date: "2026-01-01",
+      odometer: "1000",
+      liters: "10",
+      price: "7.50",
+      full: "Da",
+    },
+    v.id,
+  );
+  await save(
+    "documents",
+    { name: "RCA", issueDate: "2026-01-01", cost: "100" },
+    v.id,
+  );
+  const winter = await save(
+    "tire_sets",
+    {
+      name: "Iarnă",
+      season: "Iarnă",
+      installed: "Da",
+      installDate: "2026-01-01",
+    },
+    v.id,
+  );
+  await save(
+    "tire_checks",
+    { date: "2026-01-02", setId: winter.id, FLPressure: "2.2" },
+    v.id,
+  );
+  await save(
+    "tire_sets",
+    {
+      name: "Vară",
+      season: "Vară",
+      installed: "Da",
+      installDate: "2026-02-01",
+    },
+    v.id,
+  );
+  const backup = parseBackup(JSON.stringify(await snapshot()));
+  expect(backup.records.tire_events).toHaveLength(3);
+  await restore(backup, true);
+  expect(await db.records("expenses").count()).toBe(3);
+  expect(await db.records("tire_checks").count()).toBe(1);
+});

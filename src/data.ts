@@ -82,6 +82,11 @@ export async function save(
       clean.lastOdometer === existing.data.lastOdometer
         ? existing.baseline
         : { lastDate: clean.lastDate, lastOdometer: clean.lastOdometer };
+  if (
+    files.length > 10 ||
+    files.reduce((sum, file) => sum + file.size, 0) > 20 * 1024 * 1024
+  )
+    throw Error("Adaugă maxim 10 fișiere și 20 MB într-o singură salvare.");
   const prepared = await Promise.all(
     files
       .filter((x) => x.size)
@@ -319,8 +324,10 @@ export async function remove(kind: string, row: Entity) {
           .where("vehicleId")
           .equals(row.vehicleId)
           .toArray()) {
-          if (event.data.setId === row.id)
+          if (event.data.setId === row.id) {
+            await db.attachments.where("recordId").equals(event.id).delete();
             await db.records("tire_events").delete(event.id);
+          }
         }
       }
       await db.attachments.where("recordId").equals(row.id).delete();
