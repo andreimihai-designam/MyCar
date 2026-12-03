@@ -9,7 +9,7 @@ Surse principale noi: src/schema.ts, src/data.ts, src/assistant.ts. Interfața �
 
 ## Verificări locale efectuate
 - ESLint și TypeScript strict: trecute, inclusiv codul testelor.
-- Vitest: 21 teste trecute, în 3 fișiere (calcule, integrare IndexedDB și recomandări).
+- Vitest: 22 teste trecute, în 3 fișiere (calcule, integrare IndexedDB și recomandări).
 - Playwright: 21 scenarii trecute (7 fluxuri × desktop 1440×1000, mobil 390×844, îngust 320×740).
 - Reîncărcare offline după activarea service worker: trecută în profiluri Chromium izolate.
 - Backup transferat într-un profil nou: trecut; verificarea atașamentelor include semnătură și conținut exportat.
@@ -21,7 +21,11 @@ Surse principale noi: src/schema.ts, src/data.ts, src/assistant.ts. Interfața �
 Nu s-a testat pe iPhone fizic, instalare Safari reală sau cititor de ecran. Nu este declarată o certificare completă WCAG. Notificările sunt în aplicație, nu push în fundal. Datele locale și backupurile nu sunt criptate. Stocarea browserului nu este permanentă; backupul regulat este necesar. Maxim 5 MB per fișier și 50 MB per backup importabil.
 
 ## Publicare
-Workflow-ul GitHub Actions verifică TypeScript/ESLint, Vitest, build și Playwright înainte de publicare. Rezultatul publicării acestei versiuni va fi verificat după push.
+Workflow-ul GitHub Actions verifică TypeScript/ESLint, Vitest, build și Playwright înainte de publicare. Publicare finalizată și verificată: commit 54f5c00; GitHub Actions run 47193193490, build și deploy încheiate cu success.
+
+Aplicația live, pagina Setări și backup și formularul cu profilul Golf VI opțional au fost verificate în browser. Profilul opțional completează numai datele cunoscute și marchează explicit referința istorică; nu creează o citire actuală. Formularul de verificare a fost anulat fără a salva date de test.
+
+Atașamentele au fost restaurate și într-un profil nou în testele suplimentare, la toate cele trei lățimi. Manifestul și service worker-ul sunt servite cu HTTP 200 și tipurile MIME corespunzătoare.
 
 Site: https://andreimihai-designam.github.io/MyCar/
 Proiect local: C:/Codex Projects/JARVIS Auto
