@@ -13,3 +13,6 @@ Phase 01 application shell and navigation only. Garage CRUD, persistence, calcul
 ## Repository
 https://github.com/andreimihai-designam/MyCar
 Only source and documentation may be published. Never add vehicle documents, VIN records or backup files.
+
+## GitHub Pages
+The deploy-pages workflow checks and builds main, then publishes only dist to https://andreimihai-designam.github.io/MyCar/. The repository Pages source must be GitHub Actions. Never serve the source index.html directly.
