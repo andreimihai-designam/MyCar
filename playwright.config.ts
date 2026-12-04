@@ -3,11 +3,16 @@ export default defineConfig({
   testDir: "./tests/e2e",
   fullyParallel: false,
   workers: 1,
-  reporter: "list",
+  reporter: [["list"], ["json", { outputFile: "test-results/results.json" }]],
   use: {
     baseURL: "http://127.0.0.1:4173/MyCar/",
     channel: process.env.CI ? undefined : "chrome",
     trace: "retain-on-failure",
+    launchOptions: {
+      args: process.env.CI
+        ? ["--use-angle=swiftshader", "--enable-unsafe-swiftshader"]
+        : [],
+    },
   },
   webServer: {
     command: "npm run preview -- --port 4173 --strictPort",

@@ -1,4 +1,17 @@
-# Starea proiectului — v1.0.0
+# Starea proiectului — v1.1.0, 2026-12-04
+
+## Extensie Studio 3D
+Implementate rotire 360°, zoom, rotire automată opțională, cerc cromatic HSV, luminozitate, HEX, finisaje și salvare locală pe vehicul/previzualizare. Geometrie originală aproximativă Golf VI 5 uși; nu este scanare sau replică fidelă. Model GLB de 1.094.480 bytes, zero imagini, zero texturi, plăcuțe neutre. Fotografii originale nepublicate/netransmise extern.
+
+Verificări locale: ESLint și TypeScript strict trecute; 34 teste Vitest trecute în 4 fișiere; 27 scenarii Playwright trecute (9 fluxuri × 1440, 390, 320 px), inclusiv schimbare vizuală la rotire, persistența culorii, axe, offline și lipsa WebGL. Audit npm fără vulnerabilități cunoscute.
+
+Build trecut; chunkul 3D este încărcat separat (~595 KB minificat / 149 KB gzip). Build-ul emite un avertisment de dimensiune >500 KB pentru acest chunk; nu împiedică build-ul. Cache offline total aproximativ 2 MB, inclusiv GLB. Resursele grafice sunt eliberate la navigare, iar randarea este oprită când scena nu este vizibilă. Nu s-a testat pe iPhone fizic.
+
+Publicarea v1.1.0 și verificarea live sunt în curs.
+
+---
+
+# Istoric v1.0.0
 
 Toate etapele de dezvoltare au fost autorizate în conversație. Varianta implementată este locală, fără cont și fără cloud; transferul între Windows și iPhone se face prin backup manual.
 

@@ -11,3 +11,5 @@ CSV protejează începuturile de celule interpretate ca formule. Ștergerile cer
 GitHub Pages oferă transport HTTPS pentru cod. Service worker cachează doar aplicația și resursele ei, nu publică datele IndexedDB. Actualizările cer acord înainte de reîncărcare.
 
 Audit npm: zero vulnerabilități cunoscute la ultima instalare. Dependențele glob/minimatch ale build-ului PWA sunt suprascrise la versiuni corectate și acoperite de build/testele offline. Reevaluează auditul la fiecare actualizare.
+
+Model 3D: sursele fotografice și numărul real nu sunt distribuite. GLB generat din geometrie proprie, fără imagini sau texturi. Three.js este inclus local, fără CDN. WebGL se eliberează la navigare.

@@ -6,3 +6,6 @@ All vehicle, dashboard, fluid, fuel, documents, maintenance, service, expenses, 
 Phase 01 only: tooling, architectural boundaries, navigation, responsive empty shell, privacy/notification states, documentation and security strategy. No false CRUD or sync claims.
 
 All remaining implementation phases and GitHub publication approved by user. The previous Phase 01-only implementation limit is superseded.
+
+## Extensie autorizată — Studio 3D
+Utilizatorul a cerut rotire 360°, cerc cromatic și protejarea numărului de înmatriculare. Implementare locală cu Three.js, fără cont sau cost de generare. Geometrie originală aproximativă pentru Golf VI hatchback cu 5 uși, realizată după referințele vizuale; nu se declară scanare, CAD sau replică fidelă. Fotografii originale nepublicate și netransmise extern. Plăcuțe neutre fără imagini/text. Previzualizarea nu adaugă automat vehicule în garaj.

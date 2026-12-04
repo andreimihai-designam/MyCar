@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.0
+Studio 3D local, rotire continuă, zoom, control de la tastatură, cerc cromatic HSV, selector HEX și finisaje. Geometrie originală aproximativă Golf VI 5 uși, plăcuțe neutre fără texturi, export GLB. Salvarea locală a culorilor, randare la cerere și suport offline. Nu sunt publicate fotografiile de referință.
+
+
+
 ## 1.0.0
 Implementate modulele locale de garaj, kilometraj, lichide, alimentări, documente, întreținere, service, anvelope, costuri, bugete și JARVIS.
 Adăugate tranzacții Dexie, validare Zod, revizii pentru conflicte între file, legături unice între surse și cheltuieli, backup/restore cu atașamente și export CSV.

@@ -7,3 +7,5 @@ Inter și JetBrains Mono sunt incluse local prin @fontsource, fără CDN. Spați
 Desktop: sidebar, selector vehicul, conținut și notificări. Telefon: selector, navigare principală inferioară, module suplimentare derulabile orizontal, safe-area inferioară. Formularele devin o singură coloană pe ecrane înguste.
 
 Stările de eroare, gol, offline și salvare au mesaje explicite. Nu există date demonstrative la pornire. Calculele și observațiile manuale sunt etichetate separat. Axe automat completează verificările funcționale, fără a înlocui auditul manual complet WCAG.
+
+Studio 3D: canvas responsive, butoane de minimum 44px, selector HSV accesibil și alternativă nativă/HEX. Etichetă vizibilă de aproximare, stare de încărcare și fallback WebGL.

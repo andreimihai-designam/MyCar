@@ -49,3 +49,6 @@ src/styles.css: design responsive.
 tests/: calcule, integrare și E2E.
 
 GitHub Actions verifică, construiește și testează înainte să publice exclusiv dist în Pages. Nu deschide index.html sursă direct. Nu publica backupuri sau date reale în repository.
+
+## Studio 3D — v1.1.0
+Pe Acasă este disponibil un model 3D aproximativ Golf VI cu 5 uși, cu rotire, zoom, cerc cromatic, HEX și finisaje. Plăcuțele sunt neutre. Modelul este o geometrie originală simplificată, nu o scanare fidelă din fotografii. Fotografii originale nepublicate. Culorile se păstrează local și intră în backup. Detalii: docs/MODEL_3D.md.

@@ -1,3 +1,4 @@
+import { studioMarkup, mountStudio } from "./studio/studio";
 import "@fontsource/inter/latin-400.css";
 import "@fontsource/inter/latin-ext-400.css";
 import "@fontsource/inter/latin-600.css";
@@ -83,8 +84,11 @@ const reportError = (error: unknown) =>
       : "Operațiunea nu a reușit. Datele nu au fost confirmate.",
     true,
   );
-function toast(message: string, error = false) {
+let toastTimer: ReturnType<typeof setTimeout> | undefined;
+function toast(message: string, error = false, lowPriority = false) {
   let el = document.querySelector<HTMLElement>("#toast");
+  if (lowPriority && el && !el.hidden) return;
+  if (toastTimer) clearTimeout(toastTimer);
   if (!el) {
     el = document.createElement("div");
     el.id = "toast";
@@ -94,7 +98,7 @@ function toast(message: string, error = false) {
   el.textContent = message;
   el.className = error ? "toast error" : "toast";
   el.hidden = false;
-  setTimeout(() => {
+  toastTimer = setTimeout(() => {
     if (el) el.hidden = true;
   }, 8000);
 }
@@ -212,10 +216,12 @@ function alertCards(list = alerts) {
         .join("")
     : '<p class="muted">Nu există avertizări pentru datele înregistrate.</p>';
 }
+let disposeStudio: (() => void) | undefined;
 function home() {
   if (!vehicle())
     return (
-      '<section class="welcome"><p class="eyebrow">JARVIS AUTO · OBSIDIAN EDITION</p><h2>Garajul tău începe aici</h2><p>Adaugă prima mașină. Datele rămân în acest browser; transferul pe alt dispozitiv se face prin backup.</p>' +
+      studioMarkup() +
+      '<section class="welcome setup-card"><p class="eyebrow">JARVIS AUTO · OBSIDIAN EDITION</p><h2>Garajul tău începe aici</h2><p>Adaugă prima mașină. Datele rămân în acest browser; transferul pe alt dispozitiv se face prin backup.</p>' +
       button("Adaugă vehicul", "add", 'data-kind="vehicles" class="primary"') +
       '</section><section class="summary-grid">' +
       stat("Vehicule", "0", "Fără date demonstrative") +
@@ -244,20 +250,11 @@ function home() {
   const total = records.expenses
     .filter((x) => x.data.date.startsWith(today().slice(0, 7)))
     .reduce((s, x) => s + bani(x.data.amount), 0);
-  const photo = attachments.find(
-    (a) => a.recordId === v.id && a.mime.startsWith("image/"),
-  );
   return (
     '<section class="vehicle-hero">' +
-    (photo
-      ? '<img src="' +
-        e(photo.data) +
-        '" alt="Fotografia vehiculului ' +
-        e(titleOf(v)) +
-        '">'
-      : '<div class="vehicle-placeholder" aria-hidden="true">J</div>') +
+    '<div class="vehicle-placeholder" aria-hidden="true">J</div>' +
     '<div><p class="eyebrow">VEHICUL ACTIV · ' +
-    e(v.data.plate || "FĂRĂ NUMĂR") +
+    e("PREVIZUALIZARE FĂRĂ NUMĂR") +
     "</p><h2>" +
     e(titleOf(v)) +
     '</h2><p class="muted">' +
@@ -268,7 +265,9 @@ function home() {
     ) +
     '</p><p class="muted">Actualizat: ' +
     displayDate(v.updatedAt) +
-    '</p></div></section><div class="toolbar">' +
+    "</p></div></section>" +
+    studioMarkup() +
+    '<div class="toolbar">' +
     button(
       "Actualizează km",
       "add",
@@ -779,10 +778,12 @@ async function render() {
       page = "home";
     const label = [...modules, ...secondary].find(([key]) => key === page)![1];
     document.title = label + " · JARVIS Auto";
+    disposeStudio?.();
+    disposeStudio = undefined;
     app.innerHTML =
       '<aside class="sidebar"><a href="#home" class="brand"><span class="brand-icon">J</span><span>JARVIS <b>AUTO</b><small>OBSIDIAN EDITION</small></span></a><p class="nav-label">SPAȚIUL TĂU AUTO</p><nav class="desktop-nav" aria-label="Navigare principală">' +
       nav(modules) +
-      '</nav><div class="sidebar-foot">Date locale · v1.0.0<small>Fără cont. Backup manual.</small></div></aside><div class="workspace"><header><label class="vehicle-select">Vehicul activ<select id="active-vehicle"><option value="">Selectează vehicul</option>' +
+      '</nav><div class="sidebar-foot">Date locale · v1.1.0<small>Fără cont. Backup manual.</small></div></aside><div class="workspace"><header><label class="vehicle-select">Vehicul activ<select id="active-vehicle"><option value="">Selectează vehicul</option>' +
       vehicles
         .map(
           (v) =>
@@ -809,7 +810,7 @@ async function render() {
       e(label) +
       '</h1><p class="muted">Date introduse manual · ' +
       (navigator.onLine ? "Salvare locală" : "Mod offline") +
-      '</p></div><span class="phase-label">Obsidian · v1.0.0</span></div><nav class="secondary-nav" aria-label="Module suplimentare">' +
+      '</p></div><span class="phase-label">Obsidian · v1.1.0</span></div><nav class="secondary-nav" aria-label="Module suplimentare">' +
       nav(secondary) +
       "</nav>" +
       content() +
@@ -817,6 +818,19 @@ async function render() {
       nav(modules) +
       "</nav></div>";
     bind();
+    const studio = app.querySelector<HTMLElement>(".car-studio");
+    if (studio) {
+      const key = active || "preview";
+      disposeStudio = mountStudio(studio, {
+        color: settings["paint:" + key],
+        finish: settings["finish:" + key],
+        onChange: (color, finish) =>
+          db.settings.bulkPut([
+            { key: "paint:" + key, value: color },
+            { key: "finish:" + key, value: finish },
+          ]),
+      });
+    }
   } catch (error) {
     app.textContent =
       "Aplicația nu poate accesa datele locale. Verifică permisiunile browserului și spațiul disponibil; reîncarcă pagina. Nu șterge datele site-ului fără backup.";
@@ -1203,7 +1217,7 @@ const updateSW = registerSW({
       void updateSW(true);
   },
   onOfflineReady() {
-    toast("Aplicația este pregătită pentru utilizare offline.");
+    toast("Aplicația este pregătită pentru utilizare offline.", false, true);
   },
   onRegisterError(error) {
     console.warn("Offline registration failed", error);
