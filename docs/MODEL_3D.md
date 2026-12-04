@@ -26,3 +26,5 @@ Teste de geometrie: limite finite, patru roți și patru mânere, separarea mate
 
 ## Limită de fidelitate
 Pentru o reproducere realistă a mașinii este necesar un model detaliat, licențiat, sau un flux separat de modelare/reconstrucție. Versiunea curentă livrează funcția interactivă folosind o aproximare originală și o etichetează vizibil ca atare.
+
+Prima rulare CI: 26/27 scenarii trecute; transferul backupului a depășit bugetul total de 30 s în randare software. Bugetul CI a fost ajustat la 60 s; aserțiunile funcționale rămân aceleași. Arhivele de diagnostic nu sunt încărcate în GitHub.
