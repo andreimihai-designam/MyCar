@@ -39,11 +39,18 @@ export function createCarScene(
       "Vizualizarea 3D necesită WebGL 2. Încearcă un browser actualizat, cu accelerarea grafică disponibilă. Datele aplicației rămân accesibile.",
     );
   }
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+  const gl = renderer.getContext();
+  const debug = gl.getExtension("WEBGL_debug_renderer_info");
+  const software = /swiftshader|llvmpipe|software/i.test(
+    debug ? String(gl.getParameter(debug.UNMASKED_RENDERER_WEBGL)) : "",
+  );
+  renderer.setPixelRatio(
+    Math.min(window.devicePixelRatio || 1, software ? 1 : 1.5),
+  );
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.35;
-  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.enabled = !software;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   const scene = new THREE.Scene();
   scene.background = new THREE.Color("#10151c");
@@ -62,7 +69,9 @@ export function createCarScene(
   controls.saveState();
   const pmrem = new THREE.PMREMGenerator(renderer);
   const environmentScene = new RoomEnvironment();
-  const environment = pmrem.fromScene(environmentScene, 0.04);
+  const environment = pmrem.fromScene(environmentScene, 0.04, 0.1, 100, {
+    size: software ? 64 : 256,
+  });
   scene.environment = environment.texture;
   environmentScene.dispose();
   pmrem.dispose();
