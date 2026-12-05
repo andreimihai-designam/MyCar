@@ -1,7 +1,24 @@
 import { test, expect, type Page } from "@playwright/test";
 const open = async (page: Page, hash = "home") => {
   await page.goto("./#" + hash);
-  await expect(page.locator("h1")).toBeVisible();
+  const titles: Record<string, string> = {
+    home: "Acasă",
+    vehicles: "Garaj",
+    expenses: "Costuri",
+    maintenance_tasks: "Întreținere",
+    service_records: "Service",
+    fluid_checks: "Lichide",
+    documents: "Acte",
+    tire_sets: "Anvelope",
+    tire_checks: "Inspecții roți",
+    settings: "Setări și backup",
+    fuel_logs: "Alimentări",
+    odometer_logs: "Kilometraj",
+    jarvis: "JARVIS",
+  };
+  await expect(
+    page.getByRole("heading", { name: titles[hash], level: 1, exact: true }),
+  ).toBeVisible();
 };
 async function addVehicle(page: Page, brand = "Test", model = "Auto") {
   await page
@@ -19,7 +36,7 @@ async function add(
   selects: Record<string, string> = {},
 ) {
   await open(page, kind);
-  await page.locator("[data-action=add]").click();
+  await page.locator('[data-action="add"][data-kind="' + kind + '"]').click();
   for (const [name, value] of Object.entries(fields))
     await page.locator('dialog [name="' + name + '"]').fill(value);
   for (const [name, value] of Object.entries(selects))
