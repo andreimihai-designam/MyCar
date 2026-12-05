@@ -1,4 +1,4 @@
-# Starea proiectului — v1.1.0, 2026-12-04
+# Starea proiectului — v1.1.0, 2026-12-05
 
 ## Extensie Studio 3D
 Implementate rotire 360°, zoom, rotire automată opțională, cerc cromatic HSV, luminozitate, HEX, finisaje și salvare locală pe vehicul/previzualizare. Geometrie originală aproximativă Golf VI 5 uși; nu este scanare sau replică fidelă. Model GLB de 1.094.480 bytes, zero imagini, zero texturi, plăcuțe neutre. Fotografii originale nepublicate/netransmise extern.
@@ -7,7 +7,7 @@ Verificări locale: ESLint și TypeScript strict trecute; 34 teste Vitest trecut
 
 Build trecut; chunkul 3D este încărcat separat (~595 KB minificat / 149 KB gzip). Build-ul emite un avertisment de dimensiune >500 KB pentru acest chunk; nu împiedică build-ul. Cache offline total aproximativ 2 MB, inclusiv GLB. Resursele grafice sunt eliberate la navigare, iar randarea este oprită când scena nu este vizibilă. Nu s-a testat pe iPhone fizic.
 
-Publicarea v1.1.0 și verificarea live sunt în curs.
+Publicare v1.1.0 finalizată: commit 6e80d4ec809b841d9e0da4417cb05aed1c0b1a54, [GitHub Actions 47521207875](https://github.com/andreimihai-designam/MyCar/actions/runs/47521207875), build și deploy success; 27/27 scenarii E2E trecute în CI. Verificarea suplimentară pe site-ul public a trecut într-un profil Chromium izolat: încărcare 3D, rotire, culoare și resetare; GLB servit cu HTTP 200, zero imagini/texturi și material BlankPrivacyPlate. Captura live a fost inspectată vizual.
 
 ---
 
