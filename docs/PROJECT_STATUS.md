@@ -1,3 +1,11 @@
+# Starea proiectului — v1.3.1, 2026-12-05
+
+Secțiunea pliabilă Simulator de culoare a fost eliminată din Acasă la cererea utilizatorului. Inițializarea simulatorului și importul lui în dashboard au fost eliminate; fotografiile principale și gesturile lor sunt păstrate. Setările anterioare din IndexedDB nu sunt șterse. Scenariile E2E pentru interfața retrasă au fost eliminate; verificarea existentă a dashboardului confirmă lipsa secțiunii. Codul și documentația anterioare sunt păstrate ca istoric.
+
+Publicare și verificare live: în curs.
+
+---
+
 # Starea proiectului — v1.3.0, 2026-12-05
 
 ## Simulator fotografic de culoare

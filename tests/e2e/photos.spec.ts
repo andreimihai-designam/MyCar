@@ -21,6 +21,7 @@ test("real photos cycle with swipe, keyboard and buttons, with private plates an
     true,
   );
   expect(await page.locator(".car-studio").count()).toBe(0);
+  await expect(page.locator(".color-simulator")).toHaveCount(0);
   const box = (await orbit.boundingBox())!;
   await page.mouse.move(box.x + box.width * 0.7, box.y + box.height * 0.5);
   await page.mouse.down();
@@ -86,12 +87,10 @@ test("real photos cycle with swipe, keyboard and buttons, with private plates an
     ),
   ).toBe(true);
   expect(external).toEqual([]);
-  await page
-    .locator(".photo-dashboard")
-    .screenshot({
-      path: info.outputPath("photo-dashboard.png"),
-      style: "#toast { visibility: hidden !important; }",
-    });
+  await page.locator(".photo-dashboard").screenshot({
+    path: info.outputPath("photo-dashboard.png"),
+    style: "#toast { visibility: hidden !important; }",
+  });
   await page
     .getByRole("button", { name: "Notificări (0)", exact: true })
     .click();

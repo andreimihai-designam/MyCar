@@ -794,7 +794,7 @@ async function render() {
     app.innerHTML =
       '<aside class="sidebar"><a href="#home" class="brand"><span class="brand-icon">J</span><span>JARVIS <b>AUTO</b><small>OBSIDIAN EDITION</small></span></a><p class="nav-label">SPAȚIUL TĂU AUTO</p><nav class="desktop-nav" aria-label="Navigare principală">' +
       nav(modules) +
-      '</nav><div class="sidebar-foot">Date locale · v1.3.0<small>Fără cont. Backup manual.</small></div></aside><div class="workspace"><header><label class="vehicle-select">Vehicul activ<select id="active-vehicle"><option value="">Selectează vehicul</option>' +
+      '</nav><div class="sidebar-foot">Date locale · v1.3.1<small>Fără cont. Backup manual.</small></div></aside><div class="workspace"><header><label class="vehicle-select">Vehicul activ<select id="active-vehicle"><option value="">Selectează vehicul</option>' +
       vehicles
         .map(
           (v) =>
@@ -821,7 +821,7 @@ async function render() {
       e(label) +
       '</h1><p class="muted">Date introduse manual · ' +
       (navigator.onLine ? "Salvare locală" : "Mod offline") +
-      '</p></div><span class="phase-label">Obsidian · v1.3.0</span></div><nav class="secondary-nav" aria-label="Module suplimentare">' +
+      '</p></div><span class="phase-label">Obsidian · v1.3.1</span></div><nav class="secondary-nav" aria-label="Module suplimentare">' +
       nav(secondary) +
       "</nav>" +
       content() +
@@ -831,16 +831,7 @@ async function render() {
     bind();
     const studio = app.querySelector<HTMLElement>(".photo-dashboard");
     if (studio) {
-      const key = active || "preview";
-      disposeStudio = mountPhotoDashboard(studio.parentElement!, {
-        color: settings["paint:" + key],
-        finish: settings["finish:" + key],
-        onChange: (color, finish) =>
-          db.settings.bulkPut([
-            { key: "paint:" + key, value: color },
-            { key: "finish:" + key, value: finish },
-          ]),
-      });
+      disposeStudio = mountPhotoDashboard(studio.parentElement!);
     }
   } catch (error) {
     app.textContent =

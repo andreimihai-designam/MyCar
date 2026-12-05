@@ -15,3 +15,6 @@ Ecran Acasă inspirat de referința CUPRA furnizată, cu fotografia Golf VI în 
 
 ## Extensie autorizată — simulator fotografic, v1.3.0
 Utilizatorul cere aceleași fotografii reale și în simulatorul de culoare. Înlocuiește modelul 3D stilizat din simulator cu recolorare locală Canvas 2D a celor patru PNG deja mascate. Măști vectoriale manuale pentru caroserie, excluderi pentru geamuri, roți, lumini, grile, embleme și plăcuțe. Cerc cromatic, HEX, finisaje orientative și salvare locală păstrate. Patru unghiuri discrete, zoom 2D, fără generare AI sau servicii externe. Fotografia principală rămâne originală. Nu se declară probă de vopsea exactă.
+
+## Ajustare autorizată — v1.3.1
+Utilizatorul a indicat eliminarea întregii secțiuni pliabile Simulator de culoare. Aceasta nu mai este afișată sau inițializată. Fotografiile principale și restul aplicației rămân disponibile. Setările salvate anterior nu sunt șterse.

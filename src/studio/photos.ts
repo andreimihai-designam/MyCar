@@ -1,4 +1,3 @@
-import { studioMarkup, mountStudio } from "./studio";
 import { photoViews } from "./photo-views";
 const icon = (path: string) =>
   `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${path}</svg>`;
@@ -32,12 +31,9 @@ export function photoDashboard(options: {
   warnings?: number;
 }) {
   const title = escape(options.title || "VOLKSWAGEN GOLF VI");
-  return `<section class="photo-dashboard" aria-label="Vehicul și fotografii reale"><div class="photo-top"><a href="#vehicles" aria-label="Deschide garajul">${garage}</a><div><h2>${title}</h2><p>Drum bun!</p></div><button type="button" data-action="notifications" aria-label="Notificări (${options.warnings || 0})" aria-expanded="false" aria-controls="notifications-panel">${bell}</button></div><div class="photo-range"><div><strong>${options.range == null ? "—" : options.range}</strong><span>KM</span><i></i>${fuel}<strong>${options.level ? escape(options.level) : "—"}</strong><span>%</span></div><p>Autonomie și nivel estimate</p><small>${options.level ? "Pe baza datelor introduse manual" : "Adaugă datele de combustibil pentru estimare"}</small></div><div class="photo-orbit" tabindex="0" role="group" aria-roledescription="carusel" aria-label="Mașina reală: patru unghiuri. Glisează sau folosește săgețile." data-view="left"><div class="photo-ground" aria-hidden="true"></div>${photoViews.map((v, i) => `<img src="${import.meta.env.BASE_URL}car-views/${v.file}.png" alt="Golf VI fotografiat: ${v.label}. Plăcuță acoperită." width="1200" height="600" draggable="false" ${i ? "hidden" : 'fetchpriority="high"'} data-photo="${v.file}">`).join("")}<button type="button" class="photo-prev" aria-label="Unghiul anterior">‹</button><button type="button" class="photo-next" aria-label="Unghiul următor">›</button></div><div class="photo-positions" aria-label="Alege unghiul fotografiei">${photoViews.map((v, i) => `<button type="button" data-photo-index="${i}" aria-label="${v.label}" aria-pressed="${i === 0}"><span></span></button>`).join("")}</div><p class="photo-caption" aria-live="polite">Lateral stânga · 1 / 4</p><p class="photo-swipe">Glisează pentru a schimba unghiul · 4 fotografii reale</p><div class="photo-state"><span>${garage} Fotografii Golf VI</span><span>${paper} Număr protejat</span></div><div class="photo-actions">${options.active ? `<button type="button" data-action="add" data-kind="odometer_logs">${gauge}<span>Kilometraj</span></button><button type="button" data-action="add" data-kind="fuel_logs">${fuel}<span>Alimentare</span></button><a href="#documents">${paper}<span>Acte</span></a>` : `<a href="#vehicles">${garage}<span>Garaj</span></a><a href="#fuel_logs">${fuel}<span>Alimentări</span></a><a href="#documents">${paper}<span>Acte</span></a>`}</div><a class="photo-service" href="#maintenance_tasks"><span>Întreținere și service<small>Înregistrările tale locale</small></span><span>›</span></a><p class="photo-limitation">Vizualizare în 4 poziții; unghiurile intermediare nu sunt disponibile.</p></section><details class="color-simulator"><summary>Simulator de culoare · fotografii reale</summary><p class="muted">Explorează vopseaua pe aceleași patru fotografii reale. Imaginea de sus păstrează aspectul original.</p><div class="simulator-slot"></div></details>`;
+  return `<section class="photo-dashboard" aria-label="Vehicul și fotografii reale"><div class="photo-top"><a href="#vehicles" aria-label="Deschide garajul">${garage}</a><div><h2>${title}</h2><p>Drum bun!</p></div><button type="button" data-action="notifications" aria-label="Notificări (${options.warnings || 0})" aria-expanded="false" aria-controls="notifications-panel">${bell}</button></div><div class="photo-range"><div><strong>${options.range == null ? "—" : options.range}</strong><span>KM</span><i></i>${fuel}<strong>${options.level ? escape(options.level) : "—"}</strong><span>%</span></div><p>Autonomie și nivel estimate</p><small>${options.level ? "Pe baza datelor introduse manual" : "Adaugă datele de combustibil pentru estimare"}</small></div><div class="photo-orbit" tabindex="0" role="group" aria-roledescription="carusel" aria-label="Mașina reală: patru unghiuri. Glisează sau folosește săgețile." data-view="left"><div class="photo-ground" aria-hidden="true"></div>${photoViews.map((v, i) => `<img src="${import.meta.env.BASE_URL}car-views/${v.file}.png" alt="Golf VI fotografiat: ${v.label}. Plăcuță acoperită." width="1200" height="600" draggable="false" ${i ? "hidden" : 'fetchpriority="high"'} data-photo="${v.file}">`).join("")}<button type="button" class="photo-prev" aria-label="Unghiul anterior">‹</button><button type="button" class="photo-next" aria-label="Unghiul următor">›</button></div><div class="photo-positions" aria-label="Alege unghiul fotografiei">${photoViews.map((v, i) => `<button type="button" data-photo-index="${i}" aria-label="${v.label}" aria-pressed="${i === 0}"><span></span></button>`).join("")}</div><p class="photo-caption" aria-live="polite">Lateral stânga · 1 / 4</p><p class="photo-swipe">Glisează pentru a schimba unghiul · 4 fotografii reale</p><div class="photo-state"><span>${garage} Fotografii Golf VI</span><span>${paper} Număr protejat</span></div><div class="photo-actions">${options.active ? `<button type="button" data-action="add" data-kind="odometer_logs">${gauge}<span>Kilometraj</span></button><button type="button" data-action="add" data-kind="fuel_logs">${fuel}<span>Alimentare</span></button><a href="#documents">${paper}<span>Acte</span></a>` : `<a href="#vehicles">${garage}<span>Garaj</span></a><a href="#fuel_logs">${fuel}<span>Alimentări</span></a><a href="#documents">${paper}<span>Acte</span></a>`}</div><a class="photo-service" href="#maintenance_tasks"><span>Întreținere și service<small>Înregistrările tale locale</small></span><span>›</span></a><p class="photo-limitation">Vizualizare în 4 poziții; unghiurile intermediare nu sunt disponibile.</p></section>`;
 }
-export function mountPhotoDashboard(
-  root: HTMLElement,
-  options: Parameters<typeof mountStudio>[1],
-) {
+export function mountPhotoDashboard(root: HTMLElement) {
   const orbit = root.querySelector<HTMLElement>(".photo-orbit")!;
   const controller = new AbortController();
   const signal = controller.signal;
@@ -45,7 +41,6 @@ export function mountPhotoDashboard(
     pointer: number | null = null,
     startX = 0,
     startY = 0;
-  let disposeStudio: (() => void) | undefined;
   function show(next: number) {
     index = (next + photoViews.length) % photoViews.length;
     orbit.dataset.view = photoViews[index].file;
@@ -125,24 +120,7 @@ export function mountPhotoDashboard(
     },
     { signal },
   );
-  const details = root.querySelector<HTMLDetailsElement>(".color-simulator")!;
-  details.addEventListener(
-    "toggle",
-    () => {
-      if (details.open && !disposeStudio) {
-        const slot = details.querySelector<HTMLElement>(".simulator-slot")!;
-        slot.innerHTML = studioMarkup();
-        disposeStudio = mountStudio(slot, options);
-      } else if (!details.open && disposeStudio) {
-        disposeStudio();
-        disposeStudio = undefined;
-        details.querySelector(".simulator-slot")!.replaceChildren();
-      }
-    },
-    { signal },
-  );
   return () => {
     controller.abort();
-    disposeStudio?.();
   };
 }
