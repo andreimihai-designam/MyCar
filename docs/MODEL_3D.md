@@ -1,4 +1,6 @@
-# Studio 3D — v1.1.0
+# Studio 3D — istoric v1.1.0
+
+Din v1.3.0, simulatorul din aplicație folosește fotografiile reale și Canvas 2D; vezi PHOTO_PAINT.md. Modelul original și fișierul GLB sunt păstrate ca resurse istorice.
 
 ## Ce este livrat
 

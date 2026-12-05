@@ -1,3 +1,14 @@
+# Starea proiectului — v1.3.0, 2026-12-05
+
+## Simulator fotografic de culoare
+Simulatorul utilizează aceleași patru PNG mascate ca în ecranul principal, cu recolorare locală pe caroserie prin Canvas 2D și măști vectoriale. Geamurile, roțile, luminile, grilele, emblemele și plăcuțele acoperite sunt excluse. Cercul cromatic, HEX, finisaje orientative și salvarea pe vehicul/backup sunt păstrate. Patru unghiuri discrete, glisare și zoom foto. Fotografia principală rămâne originală. Nu necesită WebGL și nu folosește AI/servicii externe.
+
+Verificări locale: ESLint/TypeScript, 38 teste Vitest, build și 33 scenarii Playwright trecute la 1440, 390 și 320 px. Compararea pixelilor a confirmat modificarea caroseriei și identitatea punctelor protejate în toate cele patru unghiuri. Persistență, offline, tastatură, axe și lipsa WebGL verificate. Capturile roșu/alb inspectate vizual. Măștile și finisajele sunt aproximative; reflexiile fotografiei originale se păstrează. Safari/iPhone fizic nu au fost testate. Build fără avertismentul de chunk Three.js; renderer foto separat aproximativ 6,2 KB minificat, 3,2 KB gzip. Cache offline aproximativ 2,75 MB, incluzând GLB-ul istoric.
+
+Publicare v1.3.0 și verificare live: în curs.
+
+---
+
 # Starea proiectului — v1.2.0, 2026-12-05
 
 ## Fotografii reale și compoziție Acasă

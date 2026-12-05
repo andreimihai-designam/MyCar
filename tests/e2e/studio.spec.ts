@@ -1,6 +1,6 @@
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
-test("studio renders a real 3D model, rotates, recolors and preserves selection offline", async ({
+test("photo paint studio changes angles, recolors and preserves selection offline", async ({
   page,
   context,
 }, testInfo) => {
@@ -20,7 +20,9 @@ test("studio renders a real 3D model, rotates, recolors and preserves selection 
     { timeout: 20000 },
   );
   await expect(
-    page.getByRole("heading", { name: "Golf VI · Studio 3D" }),
+    page.getByRole("heading", {
+      name: "Golf VI · Culoare pe fotografii reale",
+    }),
   ).toBeVisible();
   await page.getByRole("button", { name: "Alb", exact: true }).click();
   await expect(page.locator("#car-stage")).toHaveAttribute(
@@ -29,7 +31,8 @@ test("studio renders a real 3D model, rotates, recolors and preserves selection 
   );
   const before = await page.locator("#car-stage").screenshot();
   await page
-    .getByRole("button", { name: "Rotește spre dreapta", exact: true })
+    .locator(".car-studio")
+    .getByRole("button", { name: "Unghiul următor", exact: true })
     .click();
   await expect
     .poll(
@@ -103,7 +106,7 @@ test("studio renders a real 3D model, rotates, recolors and preserves selection 
   );
   await context.setOffline(false);
 });
-test("missing WebGL explains the limitation without blocking vehicle entry", async ({
+test("photo painting works without WebGL and does not block vehicle entry", async ({
   page,
 }) => {
   await page.addInitScript(() => {
@@ -120,10 +123,14 @@ test("missing WebGL explains the limitation without blocking vehicle entry", asy
   await page.locator(".color-simulator > summary").click();
   await expect(page.locator("#car-stage")).toHaveAttribute(
     "data-state",
-    "error",
+    "ready",
     { timeout: 20000 },
   );
-  await expect(page.locator(".studio-error")).toContainText("WebGL 2");
+  await page.getByRole("button", { name: "Albastru", exact: true }).click();
+  await expect(page.locator("#car-stage")).toHaveAttribute(
+    "data-paint",
+    "#245B98",
+  );
   await page
     .getByRole("button", { name: "Adaugă vehicul", exact: true })
     .click();

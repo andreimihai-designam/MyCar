@@ -1,7 +1,7 @@
 import { hexToHsv, hsvToHex, validHex } from "./color";
 import type { SceneController, Finish } from "./scene";
 export function studioMarkup() {
-  return `<section class="car-studio" aria-labelledby="studio-title"><div class="studio-heading"><div><p class="eyebrow">JARVIS AUTO · CONFIGURATOR VIZUAL</p><h2 id="studio-title">Golf VI · Studio 3D</h2><p class="muted">Model aproximativ cu 5 uși, realizat după referințe. Plăcuțe neutre.</p></div><span class="tag">360° INTERACTIV</span></div><div class="studio-layout"><div class="studio-view"><div id="car-stage" class="studio-stage" aria-busy="true"><p class="studio-loading" role="status">Se pregătește modelul 3D…</p></div><div class="studio-controls" aria-label="Comenzi vizualizare 3D"><button type="button" data-view="left" aria-label="Rotește spre stânga">Rotește spre stânga</button><button type="button" data-view="right" aria-label="Rotește spre dreapta">Rotește spre dreapta</button><button type="button" data-view="in" aria-label="Apropie modelul">+</button><button type="button" data-view="out" aria-label="Depărtează modelul">−</button><button type="button" data-view="reset">Resetează vederea</button><button type="button" data-view="auto" aria-pressed="false">Rotire automată</button></div><p class="studio-hint">Trage cu mouse-ul sau cu degetul pentru rotire. Rotiță / două degete pentru zoom. Pe model: săgeți, +, − și Home.</p></div><div class="paint-panel"><p class="eyebrow">CULOARE SIMULATĂ</p><h3>Explorează altă nuanță</h3><div class="wheel-wrap"><canvas class="color-wheel" width="224" height="224" tabindex="0" role="slider" aria-label="Cerc cromatic: nuanță" aria-valuemin="0" aria-valuemax="359" aria-valuenow="0" aria-describedby="color-help"></canvas><span class="wheel-cursor" aria-hidden="true"></span></div><p id="color-help" class="studio-hint">Cercul alege nuanța și saturația. Săgeți stânga/dreapta: nuanță; sus/jos: saturație.</p><label>Luminozitate<input id="paint-value" type="range" min="0" max="100" value="100"></label><div class="paint-inputs"><label>Culoare caroserie<input id="paint-native" type="color" value="#111318"></label><label>Cod HEX<input id="paint-hex" type="text" maxlength="7" pattern="#[0-9A-Fa-f]{6}" value="#111318" spellcheck="false" autocomplete="off"></label></div><div class="paint-swatches" aria-label="Culori rapide">${[
+  return `<section class="car-studio" aria-labelledby="studio-title"><div class="studio-heading"><div><p class="eyebrow">JARVIS AUTO · CONFIGURATOR VIZUAL</p><h2 id="studio-title">Golf VI · Culoare pe fotografii reale</h2><p class="muted">Aceleași fotografii ca în partea de sus. Caroserie recolorată local, număr acoperit.</p></div><span class="tag">4 UNGHIURI REALE</span></div><div class="studio-layout"><div class="studio-view"><div id="car-stage" class="studio-stage" aria-busy="true"><p class="studio-loading" role="status">Se pregătesc fotografiile…</p></div><div class="studio-controls" aria-label="Comenzi vizualizare foto"><button type="button" data-view="left" aria-label="Unghiul anterior">Unghiul anterior</button><button type="button" data-view="right" aria-label="Unghiul următor">Unghiul următor</button><button type="button" data-view="in" aria-label="Apropie fotografia">+</button><button type="button" data-view="out" aria-label="Depărtează fotografia">−</button><button type="button" data-view="reset">Resetează vederea</button></div><p class="studio-hint">Glisează pentru a schimba fotografia. Sunt disponibile 4 unghiuri, fără imagini intermediare. Zoom: + / −; tastatură: săgeți și Home.</p></div><div class="paint-panel"><p class="eyebrow">CULOARE SIMULATĂ</p><h3>Explorează altă nuanță</h3><div class="wheel-wrap"><canvas class="color-wheel" width="224" height="224" tabindex="0" role="slider" aria-label="Cerc cromatic: nuanță" aria-valuemin="0" aria-valuemax="359" aria-valuenow="0" aria-describedby="color-help"></canvas><span class="wheel-cursor" aria-hidden="true"></span></div><p id="color-help" class="studio-hint">Cercul alege nuanța și saturația. Săgeți stânga/dreapta: nuanță; sus/jos: saturație.</p><label>Luminozitate<input id="paint-value" type="range" min="0" max="100" value="100"></label><div class="paint-inputs"><label>Culoare caroserie<input id="paint-native" type="color" value="#111318"></label><label>Cod HEX<input id="paint-hex" type="text" maxlength="7" pattern="#[0-9A-Fa-f]{6}" value="#111318" spellcheck="false" autocomplete="off"></label></div><div class="paint-swatches" aria-label="Culori rapide">${[
     ["Negru", "#111318"],
     ["Alb", "#E6E7E8"],
     ["Argintiu", "#AEB5BE"],
@@ -15,7 +15,7 @@ export function studioMarkup() {
     )
     .join(
       "",
-    )}</div><label>Finisaj simulat<select id="paint-finish"><option value="gloss">Lucios</option><option value="metallic">Metalic</option><option value="matte">Mat</option></select></label><button type="button" class="paint-reset">Revino la negru</button><p class="paint-status" role="status" aria-live="polite"></p></div></div><p class="studio-disclaimer"><a href="/MyCar/models/golf-vi-reference.glb" download="golf-vi-reference.glb">Descarcă modelul 3D aproximativ (.glb)</a><br>Previzualizare orientativă, nu scanare sau model CAD exact. Nuanța reală depinde de vopsea, lumină și ecran. Modelul nu conține numărul real de înmatriculare și nu creează înregistrări în garaj.</p></section>`;
+    )}</div><label>Finisaj simulat<select id="paint-finish"><option value="gloss">Lucios</option><option value="metallic">Metalic</option><option value="matte">Mat</option></select></label><button type="button" class="paint-reset">Revino la negru</button><p class="paint-status" role="status" aria-live="polite"></p></div></div><p class="studio-disclaimer">Simulare foto orientativă, prelucrată local fără AI. Geamurile, roțile, luminile și plăcuțele acoperite sunt păstrate. Reflexiile și umbrele provin din fotografia originală; nu reprezintă o probă exactă de vopsea. Cele patru unghiuri sunt discrete.</p></section>`;
 }
 export function mountStudio(
   root: HTMLElement,
@@ -44,8 +44,7 @@ export function mountStudio(
     : "gloss";
   let controller: SceneController | undefined;
   let disposed = false,
-    timer: ReturnType<typeof setTimeout> | undefined,
-    auto = false;
+    timer: ReturnType<typeof setTimeout> | undefined;
   let saveVersion = 0;
   function saveSelection() {
     if (timer) clearTimeout(timer);
@@ -197,12 +196,6 @@ export function mountStudio(
         case "reset":
           controller.reset();
           break;
-        case "auto":
-          auto = !auto;
-          controller.setAutoRotate(auto);
-          button.setAttribute("aria-pressed", String(auto));
-          button.textContent = auto ? "Oprește rotirea" : "Rotire automată";
-          break;
       }
     });
   }
@@ -216,17 +209,18 @@ export function mountStudio(
     stage.append(p);
     for (const button of buttons) button.disabled = true;
   }
-  stage.addEventListener("studio-context-lost", () => {
-    controller?.dispose();
-    failed(
-      "Contextul grafic a fost întrerupt. Reîncarcă pagina pentru a reporni vizualizarea; datele salvate nu sunt afectate.",
-    );
-  });
   update();
-  void import("./scene")
-    .then(({ createCarScene }) => {
+  void import("./photo-renderer")
+    .then(async ({ createPhotoScene }) => {
       if (disposed) return;
-      controller = createCarScene(stage, color, finish);
+      const created = await createPhotoScene(stage, color, finish);
+      if (disposed) {
+        created.dispose();
+        return;
+      }
+      controller = created;
+      controller.setColor(color);
+      controller.setFinish(finish);
       stage.querySelector(".studio-loading")?.remove();
       stage.setAttribute("aria-busy", "false");
       stage.dataset.state = "ready";
@@ -239,7 +233,7 @@ export function mountStudio(
       failed(
         error instanceof Error
           ? error.message
-          : "Modelul 3D nu poate fi încărcat.",
+          : "Fotografiile nu pot fi încărcate.",
       );
     });
   return () => {

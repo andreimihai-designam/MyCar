@@ -12,3 +12,6 @@ Utilizatorul a cerut rotire 360°, cerc cromatic și protejarea numărului de î
 
 ## Extensie autorizată — fotografii reale, v1.2.0
 Ecran Acasă inspirat de referința CUPRA furnizată, cu fotografia Golf VI în centrul compoziției și fundal întunecat. Utilizatorul a ales explicit cele patru unghiuri reale cu glisare și a aprobat prelucrarea strict locală prin cod, fără AI. Sunt publicate numai derivate PNG cu plăcuțele acoperite opac, fără originalele nemascate. Patru poziții ciclice, nu rotire fotografică fluidă sau reconstrucție 3D. Simulatorul anterior de culoare rămâne separat și pliabil. Fără comenzi fictive de încuiere/claxon sau statusuri de telemetrie inventate.
+
+## Extensie autorizată — simulator fotografic, v1.3.0
+Utilizatorul cere aceleași fotografii reale și în simulatorul de culoare. Înlocuiește modelul 3D stilizat din simulator cu recolorare locală Canvas 2D a celor patru PNG deja mascate. Măști vectoriale manuale pentru caroserie, excluderi pentru geamuri, roți, lumini, grile, embleme și plăcuțe. Cerc cromatic, HEX, finisaje orientative și salvare locală păstrate. Patru unghiuri discrete, zoom 2D, fără generare AI sau servicii externe. Fotografia principală rămâne originală. Nu se declară probă de vopsea exactă.

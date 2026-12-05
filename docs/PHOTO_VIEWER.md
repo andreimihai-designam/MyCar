@@ -8,7 +8,7 @@ public/car-views conține numai cele patru derivate mascate, fără metadatele o
 
 Ordine ciclică: lateral stânga → față → lateral dreapta → spate → lateral stânga. Glisare orizontală cu mouse/deget, butoane, patru indicatoare și taste stânga/dreapta/Home. Scrollul vertical rămâne nativ. Fără autoplay sau animație care să pretindă unghiuri intermediare. Eticheta indică permanent 4 fotografii reale.
 
-Fotografiile păstrează culoarea originală. Simulatorul de culoare 3D stilizat este disponibil separat în secțiunea pliabilă, inițial închisă; geometria și contextul WebGL se creează numai la deschidere și se eliberează la închidere/navigare.
+Fotografiile din partea de sus păstrează culoarea originală. În v1.3.0, simulatorul din secțiunea pliabilă utilizează aceleași fotografii cu recolorare locală Canvas 2D și măști vectoriale; detalii în PHOTO_PAINT.md.
 
 Autonomia și nivelul se calculează din datele manuale existente. Necunoscutele sunt afișate cu —, fără valori demonstrative. Profilul fotografiat este Golf VI de referință; fotografiile nu sunt generate automat pentru alte modele adăugate în garaj. Comenzile rapide deschid kilometrajul, alimentările, actele și întreținerea. Aplicația nu comandă încuietori, claxon sau lumini.
 

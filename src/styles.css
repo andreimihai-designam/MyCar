@@ -1699,3 +1699,26 @@ main:focus {
     min-height: 56px;
   }
 }
+.studio-stage {
+  background:
+    radial-gradient(ellipse at 2% 55%, #33261d99, transparent 58%),
+    radial-gradient(ellipse at 100% 55%, #34424a88, transparent 58%), #151815;
+}
+.studio-stage > canvas {
+  object-fit: contain;
+  touch-action: pan-y;
+  cursor: grab;
+}
+.paint-angle {
+  position: absolute;
+  bottom: 10px;
+  left: 8px;
+  right: 8px;
+  text-align: center;
+  color: #e3c9b0;
+  font-size: 12px;
+  pointer-events: none;
+}
+.studio-stage > canvas:active {
+  cursor: grabbing;
+}
