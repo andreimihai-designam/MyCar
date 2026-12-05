@@ -5,7 +5,7 @@ Simulatorul utilizează aceleași patru PNG mascate ca în ecranul principal, cu
 
 Verificări locale: ESLint/TypeScript, 38 teste Vitest, build și 33 scenarii Playwright trecute la 1440, 390 și 320 px. Compararea pixelilor a confirmat modificarea caroseriei și identitatea punctelor protejate în toate cele patru unghiuri. Persistență, offline, tastatură, axe și lipsa WebGL verificate. Capturile roșu/alb inspectate vizual. Măștile și finisajele sunt aproximative; reflexiile fotografiei originale se păstrează. Safari/iPhone fizic nu au fost testate. Build fără avertismentul de chunk Three.js; renderer foto separat aproximativ 6,2 KB minificat, 3,2 KB gzip. Cache offline aproximativ 2,75 MB, incluzând GLB-ul istoric.
 
-Publicare v1.3.0 și verificare live: în curs.
+Publicare v1.3.0 finalizată: commit a50eb760644dd234f87191febbd40f9e75872e80, [GitHub Actions 47538201733](https://github.com/andreimihai-designam/MyCar/actions/runs/47538201733), build și deploy success, 33/33 scenarii în CI. Două verificări suplimentare pe site-ul public au trecut pe desktop și mobil: caroserie recolorată în fotografie, fotografia de sus originală, unghiuri, zoom/resetare, persistența culorii după reîncărcare, mască opacă pe număr și lipsa încărcării chunkului Three.js. Capturile live roșii au fost inspectate și salvate în docs/previews/photo-paint-red-desktop.png și photo-paint-red-mobile.png.
 
 ---
 
