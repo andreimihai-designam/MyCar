@@ -2,7 +2,7 @@
 
 Secțiunea pliabilă Simulator de culoare a fost eliminată din Acasă la cererea utilizatorului. Inițializarea simulatorului și importul lui în dashboard au fost eliminate; fotografiile principale și gesturile lor sunt păstrate. Setările anterioare din IndexedDB nu sunt șterse. Scenariile E2E pentru interfața retrasă au fost eliminate; verificarea existentă a dashboardului confirmă lipsa secțiunii. Codul și documentația anterioare sunt păstrate ca istoric.
 
-Publicare și verificare live: în curs.
+Verificări locale: ESLint/TypeScript, 38 teste unitare, build și 3 scenarii fotografice la 1440, 390 și 320 px trecute. Publicare finalizată: commit 727d58f494d98b07770bc234bc5a8ae3e37c07d8, [GitHub Actions 47573652819](https://github.com/andreimihai-designam/MyCar/actions/runs/47573652819), build/deploy success și 24/24 scenarii E2E trecute în CI. Verificarea suplimentară direct pe site a trecut pe mobil și desktop: versiunea v1.3.1, secțiunea Simulator absentă și navigarea fotografiilor funcțională.
 
 ---
 
