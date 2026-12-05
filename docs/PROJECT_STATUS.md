@@ -5,7 +5,7 @@ Ecran inspirat de referința furnizată; patru fotografii reale cu glisare mouse
 
 Verificări locale: check (ESLint și TypeScript), 34 teste Vitest, build și 30 scenarii Playwright trecute. Ajustarea finală a spațierii a fost reverificată prin toate cele trei scenarii fotografice la 1440, 390 și 320 px. Testate glisare cu mouse, touch Chromium, ciclare, tastatură, mascarea uniformă și opacă, axe, offline și lipsa depășirilor orizontale. Capturile au fost inspectate vizual. iPhone fizic/Safari nu au fost testate. Cache offline aproximativ 3,3 MB. Avertismentul de chunk 3D >500 KB rămâne documentat.
 
-Publicare v1.2.0 și verificare live: în curs.
+Publicare v1.2.0 finalizată: commit e8a76f7c04c4de2ebaa5f157b04279e8b106affd, [GitHub Actions 47535197974](https://github.com/andreimihai-designam/MyCar/actions/runs/47535197974), build și deploy success, 30/30 scenarii în CI. Verificarea suplimentară pe site-ul public a trecut pe mobil și desktop: fotografiile se schimbă, simulatorul 3D se deschide la cerere și toate cele patru fișiere PNG publicate au hash SHA-256 identic cu derivatele mascate local. Capturile live au fost inspectate și salvate în docs/previews/photo-home-mobile.png și photo-home-desktop.png.
 
 ---
 
