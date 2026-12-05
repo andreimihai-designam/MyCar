@@ -1,4 +1,4 @@
-import { studioMarkup, mountStudio } from "./studio/studio";
+import { photoDashboard, mountPhotoDashboard } from "./studio/photos";
 import "@fontsource/inter/latin-400.css";
 import "@fontsource/inter/latin-ext-400.css";
 import "@fontsource/inter/latin-600.css";
@@ -110,6 +110,24 @@ const button = (label: string, action: string, extra = "") =>
   ">" +
   e(label) +
   "</button>";
+const navIcon = (id: string) => {
+  const paths: Record<string, string> = {
+    home: '<path d="m4 10 2-6h12l2 6v9h-3v-3H7v3H4zM4 10h16M7 13h1m8 0h1"/>',
+    vehicles: '<path d="m3 8 9-5 9 5v13H3zM6 21V10h12v11M6 14h12"/>',
+    service_records:
+      '<path d="m14 4 3 3-4 4 3 3 4-4 1 4-4 4-4-1-8 5-3-3 7-8-1-4z"/>',
+    expenses:
+      '<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18m-5 5h2"/>',
+    documents: '<path d="M6 3h9l4 4v14H6zM14 3v5h5M9 12h7m-7 4h7"/>',
+    jarvis:
+      '<path d="M12 3v3m-7 3h14v11H5zM2 12h3m14 0h3M8 13h1m6 0h1m-7 4h6"/>',
+  };
+  return paths[id]
+    ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+        paths[id] +
+        "</svg>"
+    : "";
+};
 const nav = (items: string[][]) =>
   items
     .map(
@@ -119,6 +137,7 @@ const nav = (items: string[][]) =>
         '" ' +
         (page === id ? 'aria-current="page"' : "") +
         ">" +
+        navIcon(id) +
         e(label) +
         "</a>",
     )
@@ -220,7 +239,7 @@ let disposeStudio: (() => void) | undefined;
 function home() {
   if (!vehicle())
     return (
-      studioMarkup() +
+      photoDashboard({ warnings: alerts.length }) +
       '<section class="welcome setup-card"><p class="eyebrow">JARVIS AUTO · OBSIDIAN EDITION</p><h2>Garajul tău începe aici</h2><p>Adaugă prima mașină. Datele rămân în acest browser; transferul pe alt dispozitiv se face prin backup.</p>' +
       button("Adaugă vehicul", "add", 'data-kind="vehicles" class="primary"') +
       '</section><section class="summary-grid">' +
@@ -251,22 +270,13 @@ function home() {
     .filter((x) => x.data.date.startsWith(today().slice(0, 7)))
     .reduce((s, x) => s + bani(x.data.amount), 0);
   return (
-    '<section class="vehicle-hero">' +
-    '<div class="vehicle-placeholder" aria-hidden="true">J</div>' +
-    '<div><p class="eyebrow">VEHICUL ACTIV · ' +
-    e("PREVIZUALIZARE FĂRĂ NUMĂR") +
-    "</p><h2>" +
-    e(titleOf(v)) +
-    '</h2><p class="muted">' +
-    e(
-      [v.data.year, v.data.engine, v.data.fuel, v.data.transmission]
-        .filter(Boolean)
-        .join(" · "),
-    ) +
-    '</p><p class="muted">Actualizat: ' +
-    displayDate(v.updatedAt) +
-    "</p></div></section>" +
-    studioMarkup() +
+    photoDashboard({
+      title: titleOf(v),
+      range,
+      level: estimate?.data.percentage,
+      active: true,
+      warnings: alerts.length,
+    }) +
     '<div class="toolbar">' +
     button(
       "Actualizează km",
@@ -778,12 +788,13 @@ async function render() {
       page = "home";
     const label = [...modules, ...secondary].find(([key]) => key === page)![1];
     document.title = label + " · JARVIS Auto";
+    app.classList.toggle("vehicle-home", page === "home");
     disposeStudio?.();
     disposeStudio = undefined;
     app.innerHTML =
       '<aside class="sidebar"><a href="#home" class="brand"><span class="brand-icon">J</span><span>JARVIS <b>AUTO</b><small>OBSIDIAN EDITION</small></span></a><p class="nav-label">SPAȚIUL TĂU AUTO</p><nav class="desktop-nav" aria-label="Navigare principală">' +
       nav(modules) +
-      '</nav><div class="sidebar-foot">Date locale · v1.1.0<small>Fără cont. Backup manual.</small></div></aside><div class="workspace"><header><label class="vehicle-select">Vehicul activ<select id="active-vehicle"><option value="">Selectează vehicul</option>' +
+      '</nav><div class="sidebar-foot">Date locale · v1.2.0<small>Fără cont. Backup manual.</small></div></aside><div class="workspace"><header><label class="vehicle-select">Vehicul activ<select id="active-vehicle"><option value="">Selectează vehicul</option>' +
       vehicles
         .map(
           (v) =>
@@ -810,7 +821,7 @@ async function render() {
       e(label) +
       '</h1><p class="muted">Date introduse manual · ' +
       (navigator.onLine ? "Salvare locală" : "Mod offline") +
-      '</p></div><span class="phase-label">Obsidian · v1.1.0</span></div><nav class="secondary-nav" aria-label="Module suplimentare">' +
+      '</p></div><span class="phase-label">Obsidian · v1.2.0</span></div><nav class="secondary-nav" aria-label="Module suplimentare">' +
       nav(secondary) +
       "</nav>" +
       content() +
@@ -818,10 +829,10 @@ async function render() {
       nav(modules) +
       "</nav></div>";
     bind();
-    const studio = app.querySelector<HTMLElement>(".car-studio");
+    const studio = app.querySelector<HTMLElement>(".photo-dashboard");
     if (studio) {
       const key = active || "preview";
-      disposeStudio = mountStudio(studio, {
+      disposeStudio = mountPhotoDashboard(studio.parentElement!, {
         color: settings["paint:" + key],
         finish: settings["finish:" + key],
         onChange: (color, finish) =>

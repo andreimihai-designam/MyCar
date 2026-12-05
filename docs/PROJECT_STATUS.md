@@ -1,3 +1,14 @@
+# Starea proiectului — v1.2.0, 2026-12-05
+
+## Fotografii reale și compoziție Acasă
+Ecran inspirat de referința furnizată; patru fotografii reale cu glisare mouse/touch, tastatură și indicatoare. Plăcuțe acoperite opac înainte de publicare, fundal extras strict local prin cod, fără AI. Numai derivatele mascate sunt în repository. Patru unghiuri discrete, nu rotire fotografică fluidă. Simulatorul anterior de culoare este separat, pliabil și încărcat la cerere.
+
+Verificări locale: check (ESLint și TypeScript), 34 teste Vitest, build și 30 scenarii Playwright trecute. Ajustarea finală a spațierii a fost reverificată prin toate cele trei scenarii fotografice la 1440, 390 și 320 px. Testate glisare cu mouse, touch Chromium, ciclare, tastatură, mascarea uniformă și opacă, axe, offline și lipsa depășirilor orizontale. Capturile au fost inspectate vizual. iPhone fizic/Safari nu au fost testate. Cache offline aproximativ 3,3 MB. Avertismentul de chunk 3D >500 KB rămâne documentat.
+
+Publicare v1.2.0 și verificare live: în curs.
+
+---
+
 # Starea proiectului — v1.1.0, 2026-12-05
 
 ## Extensie Studio 3D

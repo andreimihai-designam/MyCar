@@ -1255,3 +1255,447 @@ main:focus {
     min-height: 0;
   }
 }
+/* Photo dashboard: reference composition, real local photographs. */
+.photo-dashboard {
+  max-width: 760px;
+  margin: 0 auto 28px;
+  background:
+    radial-gradient(ellipse at 2% 46%, #33261d99, transparent 55%),
+    radial-gradient(ellipse at 100% 52%, #34424a88, transparent 58%), #151815;
+  border-radius: 26px;
+  padding: 24px 24px 20px;
+  overflow: hidden;
+  color: #f5f5f2;
+}
+.photo-top {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr) 48px;
+  align-items: start;
+  text-align: center;
+  gap: 12px;
+}
+.photo-top > a,
+.photo-top > button {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  background: transparent;
+  border: 0;
+  padding: 8px;
+  color: #f5f5f2;
+}
+.photo-top svg {
+  width: 30px;
+  height: 30px;
+}
+.photo-top h2 {
+  font-size: clamp(17px, 3vw, 24px);
+  text-transform: uppercase;
+  letter-spacing: 1.6px;
+  font-weight: 600;
+  margin: 8px 0 12px;
+  overflow-wrap: anywhere;
+}
+.photo-top p {
+  font-size: 18px;
+  margin: 0;
+}
+.photo-range {
+  text-align: center;
+  margin: 36px 0 0;
+}
+.photo-range > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 7px;
+}
+.photo-range strong {
+  font-size: 46px;
+  font-weight: 300;
+  line-height: 1.1;
+  letter-spacing: -2px;
+}
+.photo-range span {
+  font-size: 19px;
+}
+.photo-range i {
+  height: 34px;
+  width: 1px;
+  background: #a5aaa4;
+  align-self: center;
+  margin: 0 6px;
+}
+.photo-range svg {
+  height: 18px;
+  width: 18px;
+  align-self: center;
+}
+.photo-range p {
+  margin: 10px 0 6px;
+  font-size: 17px;
+}
+.photo-range small {
+  color: #bac1bb;
+  font-size: 11px;
+}
+.photo-orbit {
+  position: relative;
+  touch-action: pan-y;
+  user-select: none;
+  cursor: grab;
+  margin: 14px -24px 0;
+  height: clamp(230px, 46vw, 390px);
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+}
+.photo-orbit:active {
+  cursor: grabbing;
+}
+.photo-orbit:focus-visible {
+  outline: 2px solid #d2bca7;
+  outline-offset: -6px;
+  border-radius: 16px;
+}
+.photo-orbit img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  filter: drop-shadow(0 10px 8px #0007);
+}
+.photo-orbit img[hidden] {
+  display: none;
+}
+.photo-ground {
+  position: absolute;
+  width: 72%;
+  height: 7%;
+  border-radius: 50%;
+  background: #0009;
+  filter: blur(10px);
+  top: 76%;
+  z-index: -1;
+}
+.photo-orbit button {
+  position: absolute;
+  top: 45%;
+  font-size: 26px;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid #ffffff24;
+  background: #181b1855;
+  color: #eee;
+  z-index: 1;
+  border-radius: 50%;
+}
+.photo-prev {
+  left: 10px;
+}
+.photo-next {
+  right: 10px;
+}
+.photo-positions {
+  display: flex;
+  justify-content: center;
+  gap: 3px;
+  margin: -12px 0 -7px;
+  position: relative;
+}
+.photo-positions button {
+  padding: 10px;
+  width: 32px;
+  min-width: 32px;
+  min-height: 44px;
+  background: transparent;
+  border: 0;
+}
+.photo-positions span {
+  display: block;
+  width: 6px;
+  height: 6px;
+  border-radius: 8px;
+  background: #70766f;
+}
+.photo-positions [aria-pressed="true"] span {
+  background: #e5c4a4;
+  width: 16px;
+  margin-left: -5px;
+}
+.photo-caption {
+  text-align: center;
+  font-size: 12px;
+  color: #d4d7d0;
+  margin: 0;
+}
+.photo-swipe {
+  text-align: center;
+  font-size: 11px;
+  color: #b8beb8;
+  margin: 8px 0 34px;
+}
+.photo-state {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 13px;
+  font-weight: 550;
+  margin-bottom: 26px;
+}
+.photo-state span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.photo-state svg {
+  height: 19px;
+  width: 19px;
+  flex-shrink: 0;
+}
+.photo-actions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.photo-actions > a,
+.photo-actions > button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 9px;
+  min-height: 80px;
+  background: linear-gradient(140deg, #ffffff24, #ffffff04);
+  border: 1px solid #ffffff40;
+  box-shadow: inset 0 1px 1px #ffffff18;
+  border-radius: 15px;
+  color: #f5f5f2;
+  padding: 10px 5px;
+  font-size: 12px;
+}
+.photo-actions svg {
+  height: 27px;
+  width: 27px;
+}
+.photo-service {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 25px 0 0;
+  padding: 24px 20px;
+  border: 1px solid #ffffff26;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #ffffff1c, #ffffff06);
+  font-size: 17px;
+}
+.photo-service small {
+  display: block;
+  color: #bbc1ba;
+  font-size: 11px;
+  margin-top: 8px;
+}
+.photo-service > span:last-child {
+  font-size: 32px;
+  font-weight: 300;
+}
+.photo-limitation {
+  font-size: 10px;
+  line-height: 1.5;
+  color: #b4bbb4;
+  text-align: center;
+  margin: 18px 0 0;
+}
+.color-simulator {
+  max-width: 1100px;
+  margin: 20px auto 28px;
+  border: 1px solid #343c36;
+  border-radius: 18px;
+  padding: 16px;
+  background: #151815;
+}
+.color-simulator > summary {
+  cursor: pointer;
+  min-height: 44px;
+  align-content: center;
+  color: #e3c9b0;
+  font-size: 14px;
+}
+.color-simulator > .muted {
+  margin: 12px 0;
+  font-size: 13px;
+}
+.color-simulator .car-studio {
+  margin-top: 20px;
+}
+.vehicle-home .workspace > header {
+  display: none;
+}
+.vehicle-home .page-heading {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  margin: 0;
+  padding: 0;
+}
+.vehicle-home .secondary-nav {
+  margin-top: 14px;
+}
+.vehicle-home main {
+  padding-top: 24px;
+}
+.vehicle-home .notification-panel {
+  position: fixed;
+  top: 70px;
+  right: 16px;
+  z-index: 20;
+  max-width: calc(100% - 32px);
+}
+@media (max-width: 767px) {
+  .vehicle-home main {
+    padding: 0 0 120px;
+  }
+  .vehicle-home .secondary-nav {
+    display: none;
+  }
+  .photo-dashboard {
+    border-radius: 0;
+    padding: 24px 22px 18px;
+    margin-bottom: 0;
+    min-height: calc(100svh - 90px);
+  }
+  .photo-orbit {
+    margin-left: -22px;
+    margin-right: -22px;
+    height: clamp(240px, 64vw, 350px);
+    margin-top: 16px;
+  }
+  .photo-range {
+    margin-top: 34px;
+  }
+  .photo-swipe {
+    margin-bottom: 30px;
+  }
+  .photo-top h2 {
+    font-size: 17px;
+    letter-spacing: 1.2px;
+  }
+  .photo-top p {
+    font-size: 16px;
+  }
+  .photo-state {
+    font-size: 11px;
+    gap: 5px;
+  }
+  .photo-state span {
+    gap: 4px;
+  }
+  .photo-actions {
+    gap: 10px;
+  }
+  .photo-service {
+    font-size: 16px;
+    padding: 22px 18px;
+  }
+  .vehicle-home .color-simulator,
+  .vehicle-home .setup-card,
+  .vehicle-home .summary-grid,
+  .vehicle-home .toolbar,
+  .vehicle-home .detail-grid,
+  .vehicle-home footer,
+  .vehicle-home main > h2 {
+    margin-left: 18px;
+    margin-right: 18px;
+  }
+  .vehicle-home .mobile-nav {
+    left: 12px;
+    right: 12px;
+    bottom: calc(10px + env(safe-area-inset-bottom));
+    border: 1px solid #ffffff30;
+    border-radius: 34px;
+    background: #252924ed;
+    backdrop-filter: blur(20px);
+    padding: 6px;
+    box-shadow: 0 10px 30px #0008;
+    z-index: 25;
+  }
+  .vehicle-home .mobile-nav a {
+    border-radius: 28px;
+    font-size: 9px;
+    padding: 11px 1px;
+    min-width: 0;
+  }
+  .vehicle-home .mobile-nav a[aria-current="page"] {
+    background: #4b4c43;
+    color: #f2d1b3;
+  }
+  .vehicle-home .mobile-nav a svg {
+    width: 20px;
+    height: 20px;
+  }
+}
+@media (min-width: 768px) {
+  .photo-orbit {
+    height: 370px;
+  }
+  .photo-dashboard {
+    padding-top: 30px;
+  }
+  .photo-swipe {
+    margin-bottom: 36px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .photo-dashboard * {
+    scroll-behavior: auto;
+  }
+}
+.desktop-nav svg,
+.secondary-nav svg {
+  display: none;
+}
+.mobile-nav svg {
+  width: 21px;
+  height: 21px;
+  margin-bottom: 5px;
+}
+.vehicle-home .mobile-nav a {
+  align-content: center;
+  gap: 3px;
+}
+.vehicle-home .mobile-nav svg {
+  margin: 0;
+}
+@media (max-width: 767px) {
+  .photo-orbit {
+    height: clamp(210px, 55vw, 300px);
+  }
+  .photo-range {
+    margin-top: 26px;
+  }
+  .photo-swipe {
+    margin-bottom: 18px;
+  }
+  .photo-state {
+    margin-bottom: 18px;
+  }
+  .photo-actions > a,
+  .photo-actions > button {
+    min-height: 72px;
+  }
+  .photo-service {
+    margin-top: 20px;
+    padding: 18px;
+  }
+  .vehicle-home .mobile-nav a {
+    min-height: 56px;
+  }
+}

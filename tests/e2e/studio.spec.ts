@@ -13,6 +13,7 @@ test("studio renders a real 3D model, rotates, recolors and preserves selection 
       external.push(req.url());
   });
   await page.goto("./");
+  await page.locator(".color-simulator > summary").click();
   await expect(page.locator("#car-stage")).toHaveAttribute(
     "data-state",
     "ready",
@@ -51,6 +52,7 @@ test("studio renders a real 3D model, rotates, recolors and preserves selection 
   );
   await expect(page.locator(".paint-status")).toContainText("salvată local");
   await page.reload();
+  await page.locator(".color-simulator > summary").click();
   await expect(page.locator("#car-stage")).toHaveAttribute(
     "data-state",
     "ready",
@@ -63,7 +65,9 @@ test("studio renders a real 3D model, rotates, recolors and preserves selection 
   await expect(page.locator("#paint-hex")).not.toHaveValue("#C72B36");
   await page.getByRole("button", { name: "Revino la negru" }).click();
   await expect(page.locator("#paint-hex")).toHaveValue("#111318");
-  await page.locator('.car-studio').screenshot({path:testInfo.outputPath('studio-visual.png')});
+  await page
+    .locator(".car-studio")
+    .screenshot({ path: testInfo.outputPath("studio-visual.png") });
   const audit = await new AxeBuilder({ page }).analyze();
   expect(
     audit.violations.filter((v) =>
@@ -83,6 +87,7 @@ test("studio renders a real 3D model, rotates, recolors and preserves selection 
     await navigator.serviceWorker.ready;
   });
   await page.reload();
+  await page.locator(".color-simulator > summary").click();
   await expect(page.locator("#car-stage")).toHaveAttribute(
     "data-state",
     "ready",
@@ -90,6 +95,7 @@ test("studio renders a real 3D model, rotates, recolors and preserves selection 
   );
   await context.setOffline(true);
   await page.reload();
+  await page.locator(".color-simulator > summary").click();
   await expect(page.locator("#car-stage")).toHaveAttribute(
     "data-state",
     "ready",
@@ -111,6 +117,7 @@ test("missing WebGL explains the limitation without blocking vehicle entry", asy
     } as typeof getContext;
   });
   await page.goto("./");
+  await page.locator(".color-simulator > summary").click();
   await expect(page.locator("#car-stage")).toHaveAttribute(
     "data-state",
     "error",

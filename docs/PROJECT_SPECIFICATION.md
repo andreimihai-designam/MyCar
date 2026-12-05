@@ -9,3 +9,6 @@ All remaining implementation phases and GitHub publication approved by user. The
 
 ## Extensie autorizată — Studio 3D
 Utilizatorul a cerut rotire 360°, cerc cromatic și protejarea numărului de înmatriculare. Implementare locală cu Three.js, fără cont sau cost de generare. Geometrie originală aproximativă pentru Golf VI hatchback cu 5 uși, realizată după referințele vizuale; nu se declară scanare, CAD sau replică fidelă. Fotografii originale nepublicate și netransmise extern. Plăcuțe neutre fără imagini/text. Previzualizarea nu adaugă automat vehicule în garaj.
+
+## Extensie autorizată — fotografii reale, v1.2.0
+Ecran Acasă inspirat de referința CUPRA furnizată, cu fotografia Golf VI în centrul compoziției și fundal întunecat. Utilizatorul a ales explicit cele patru unghiuri reale cu glisare și a aprobat prelucrarea strict locală prin cod, fără AI. Sunt publicate numai derivate PNG cu plăcuțele acoperite opac, fără originalele nemascate. Patru poziții ciclice, nu rotire fotografică fluidă sau reconstrucție 3D. Simulatorul anterior de culoare rămâne separat și pliabil. Fără comenzi fictive de încuiere/claxon sau statusuri de telemetrie inventate.
