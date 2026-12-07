@@ -6,7 +6,7 @@ Ultimul service, numărul intervențiilor, kilometrajul, costurile și observaț
 
 Verificări locale: ESLint/TypeScript, 38 teste Vitest, build și 27 scenarii E2E la 1440, 390 și 320 px trecute; 6 verificări suplimentare pentru ultimele detalii vizuale și căutare trecute. Galeria, numerele mascate, lipsa depășirilor orizontale, axe fără încălcări serious/critical, CRUD, backup/restore, offline și căutarea cu un service creat în test au trecut. Capturi inspectate vizual pe desktop și mobil. iPhone fizic/Safari nu au fost testate.
 
-Publicare și verificare live: în curs.
+Publicare v1.4.0 finalizată: commit 9b78bf0eef9fa73083f65946dc57eb3404204b62, [GitHub Actions 47898989818](https://github.com/andreimihai-designam/MyCar/actions/runs/47898989818), build/deploy success, 27/27 scenarii E2E trecute în CI. Trei verificări suplimentare live au trecut la 1440, 900 și 390 px: versiune, temă, galerie, lipsa depășirilor orizontale și căutare după adăugarea unui vehicul/service temporar în profiluri de test izolate. Capturile au fost făcute înaintea adăugării datelor de test și au fost inspectate vizual; salvate în docs/previews/care-dashboard-{desktop,tablet,mobile}.png.
 
 ---
 
