@@ -1,3 +1,4 @@
+import { photoGeometry } from "../../src/studio/photo-geometry";
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 test("real photo gallery uses thumbnails, keyboard and buttons, with private plates and offline caching", async ({
@@ -14,12 +15,13 @@ test("real photo gallery uses thumbnails, keyboard and buttons, with private pla
   });
   await page.goto("./");
   const orbit = page.locator(".photo-orbit");
-  await expect(orbit).toHaveAttribute("data-view", "left");
-  await expect(page.locator(".photo-orbit img:visible")).toHaveCount(1);
-  await expect(page.locator(".photo-orbit img:visible")).toHaveJSProperty(
-    "complete",
-    true,
-  );
+  await expect(orbit).toHaveAttribute("data-view", "quarter");
+  await expect(
+    page.locator(".gallery-frame[data-active=true] img"),
+  ).toHaveCount(1);
+  await expect(
+    page.locator(".gallery-frame[data-active=true] img"),
+  ).toHaveJSProperty("complete", true);
   expect(await page.locator(".car-studio").count()).toBe(0);
   await expect(page.locator(".color-simulator")).toHaveCount(0);
   await page.getByRole("button", { name: "Față", exact: true }).click();
@@ -30,19 +32,33 @@ test("real photo gallery uses thumbnails, keyboard and buttons, with private pla
   await page.keyboard.press("ArrowRight");
   await expect(orbit).toHaveAttribute("data-view", "rear");
   await page.keyboard.press("ArrowRight");
+  await expect(orbit).toHaveAttribute("data-view", "quarter");
+  await page.keyboard.press("ArrowRight");
   await expect(orbit).toHaveAttribute("data-view", "left");
-  for (const name of ["front", "rear"]) {
-    const pixels = await page.evaluate(async (name) => {
-      const img = new Image();
-      img.src = `/MyCar/car-views/${name}.png`;
-      await img.decode();
-      const c = document.createElement("canvas");
-      c.width = 1200;
-      c.height = 600;
-      const ctx = c.getContext("2d")!;
-      ctx.drawImage(img, 0, 0);
-      return Array.from(ctx.getImageData(590, 363, 20, 10).data);
-    }, name);
+  for (const name of ["quarter", "front", "rear"] as const) {
+    const pixels = await page.evaluate(
+      async ({ name, g }) => {
+        const img = new Image();
+        img.src = `/MyCar/car-views/${name}.png`;
+        await img.decode();
+        const c = document.createElement("canvas");
+        c.width = img.naturalWidth;
+        c.height = img.naturalHeight;
+        const ctx = c.getContext("2d")!;
+        ctx.drawImage(img, 0, 0);
+        const x = name === "quarter" ? 1490 : 600,
+          y = name === "quarter" ? 630 : 370;
+        return Array.from(
+          ctx.getImageData(
+            (x - g.offsetX) * g.scale,
+            (y - g.offsetY) * g.scale,
+            20,
+            10,
+          ).data,
+        );
+      },
+      { name, g: photoGeometry[name] },
+    );
     for (let i = 0; i < pixels.length; i += 4) {
       expect(pixels[i + 3]).toBe(255);
       expect(Math.abs(pixels[i] - 105)).toBeLessThan(3);
@@ -84,9 +100,8 @@ test("real photo gallery uses thumbnails, keyboard and buttons, with private pla
   await page.reload();
   await page.getByRole("button", { name: "Spate", exact: true }).click();
   await expect(orbit).toHaveAttribute("data-view", "rear");
-  await expect(page.locator(".photo-orbit img:visible")).toHaveJSProperty(
-    "naturalWidth",
-    1200,
-  );
+  await expect(
+    page.locator(".gallery-frame[data-active=true] img"),
+  ).toHaveJSProperty("naturalWidth", photoGeometry.rear.width);
   await context.setOffline(false);
 });

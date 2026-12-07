@@ -1,3 +1,4 @@
+import { photoGeometry } from "./photo-geometry";
 import type { PhotoAngle } from "./photo-views";
 // Hand-traced, code-native masks in the 1200×600 redacted photograph coordinates.
 // Protected holes are subtracted before a paint operation. No source pixels are overwritten.
@@ -5,6 +6,12 @@ export const paintPaths: Record<
   PhotoAngle,
   { body: string; protected: string }
 > = {
+  quarter: {
+    body: "M74 534 Q65 472 77 400 L91 303 L110 258 L150 180 L204 94 Q222 59 288 48 Q526 23 749 40 Q971 40 1097 98 L1199 180 L1322 276 Q1438 300 1539 380 L1640 475 Q1682 526 1695 579 L1696 688 Q1692 735 1640 756 L1019 799 Q989 855 904 860 Q810 865 768 820 L711 748 L296 630 Q260 699 193 701 Q111 701 92 642 Z",
+    protected:
+      "M217 270 L269 113 Q293 85 347 85 L466 80 L412 304 Z M438 303 L493 82 Q592 88 647 117 L709 196 L696 331 Z M685 105 Q844 89 1019 130 L1306 275 L788 285 L718 236 Z M409 74 L491 74 L446 317 L401 303 Z M534 271 Q581 233 624 252 L681 284 L674 316 L548 308 Z M74 548 a120 166 0 1 0 240 0 a120 166 0 1 0 -240 0 M718 677 Q713 545 801 503 Q898 470 977 544 Q1047 622 1047 754 Q1038 839 944 863 Q836 880 774 827 Q726 774 718 677 Z M1384 590 L1628 570 L1634 670 L1387 687 Z M1450 527 a43 58 0 1 0 86 0 a43 58 0 1 0 -86 0 M1016 437 Q1055 420 1117 443 L1235 494 L1311 544 L1307 568 L1168 560 L1061 525 Z M1636 468 L1672 502 L1677 544 L1635 543 Z M1306 506 L1631 492 L1640 553 L1307 569 Z M1334 673 L1654 648 L1661 714 L1383 760 L1320 748 Z M1105 663 L1262 678 L1290 729 L1268 750 L1121 712 Z M87 247 L121 243 L115 325 L82 325 Z M300 620 L709 734 L722 770 L302 651 Z",
+  },
+
   left: {
     body: "M126 343 Q122 322 144 305 L179 278 Q220 251 287 245 L359 224 Q400 191 468 153 Q521 128 617 119 Q748 112 917 125 L973 143 Q998 174 1042 250 L1056 292 L1069 340 L1077 376 L1065 406 L1047 417 L397 431 L206 430 L151 424 L129 414 Z",
     protected:
@@ -36,4 +43,23 @@ export function drawPaintMask(
   context.globalCompositeOperation = "destination-out";
   context.fill(new Path2D(paintPaths[angle].protected));
   context.globalCompositeOperation = "source-over";
+}
+
+export function drawGalleryPaintMask(
+  context: CanvasRenderingContext2D,
+  angle: PhotoAngle,
+  width: number,
+  height: number,
+) {
+  const g = photoGeometry[angle];
+  context.clearRect(0, 0, width, height);
+  context.save();
+  context.scale(width / g.width, height / g.height);
+  context.translate(-g.offsetX * g.scale, -g.offsetY * g.scale);
+  context.scale(g.scale, g.scale);
+  context.fillStyle = "#fff";
+  context.fill(new Path2D(paintPaths[angle].body));
+  context.globalCompositeOperation = "destination-out";
+  context.fill(new Path2D(paintPaths[angle].protected));
+  context.restore();
 }

@@ -1,3 +1,7 @@
+# Actualizare v1.5.0
+
+Galeria include acum noua perspectivă frontală ca prima fotografie și cele patru imagini anterioare, în rezoluție mai mare, cu umbra dură eliminată. Tranziție de 320 ms cu suport reduced-motion și paletă compactă de recolorare. Vezi PROJECT_STATUS.md și PROJECT_SPECIFICATION.md pentru starea curentă.
+
 # Actualizare v1.4.0
 
 Din 2026-12-07, imaginile formează o galerie statică cu miniaturi, butoane și taste. Fără 360°, glisare sau gest de rotire. Simulatorul de culoare a fost eliminat în v1.3.1. Descrierea de mai jos păstrează istoricul implementării.

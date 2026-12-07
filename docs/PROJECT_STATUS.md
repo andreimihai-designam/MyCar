@@ -1,3 +1,15 @@
+# Starea proiectului — v1.5.0, 2026-12-07
+
+Prima fotografie este noua vedere frontală în perspectivă furnizată de utilizator. Galerie cu cinci fotografii, mult mărite, încadrate strâns: 1669×867 perspectiva, 1945×775 lateral stânga, 954×757 față, 1935×778 lateral dreapta și 884×740 spate. Folosite sursele originale disponibile la rezoluție mare, fără regenerare AI. Fundalul și umbra dură extrase local prin cod, fără drop-shadow CSS; plăcuțele acoperite înainte de publicare. Măștile de decupaj pot avea mici imperfecțiuni la margini.
+
+Tranziție prin estompare de 320 ms, fără pretinsă rotire; se așteaptă decodarea fotografiei înaintea schimbării, iar reduced-motion dezactivează animația. Paletă compactă în colțul galeriei: șase nuanțe, generare repetată cu crypto local, selector nativ de culoare, Original, închidere la click exterior/Escape. Caroseria se recolorează prin Canvas 2D și măști vectoriale; geamuri, lumini, roți și plăcuțe excluse. Nuanța este orientativă; reflexiile fotografiei negre se păstrează. Preferințe în galleryPaint:UUID/preview și galleryPalette:UUID/preview, păstrate și în backup. Fără ștergere de date sau modificare de schemă.
+
+Verificări locale: ESLint/TypeScript, 38 teste Vitest, build și 30 scenarii Playwright trecute; 6 verificări suplimentare de galerie/paletă și 3 pentru ultimele măști și marginile roților au trecut. Verificate prima fotografie și rezoluția, măștile opace ale numerelor pe trei vederi, schimbarea vizuală la recolorare, regenerarea și persistența paletei, revenirea la original, reduced-motion, axe, offline și lipsa depășirilor orizontale. Capturi inspectate. Cache offline aproximativ 7,85 MiB, pentru cele cinci PNG clare și resursele aplicației. Nu este testat pe iPhone fizic/Safari.
+
+Publicare și verificare live: în curs.
+
+---
+
 # Starea proiectului — v1.4.0, 2026-12-07
 
 Dashboard și temă refăcute după referința aleasă: bleumarin închis, contururi albastre, meniu lateral cu pictograme, galerie Golf VI în stânga și rezumat service/întreținere în dreapta, istoric și observații manuale dedesubt. Paleta se aplică și formularelor/modulelor existente. Funcția 360° și gestul de rotire sunt retrase; imaginile existente sunt selectate prin miniaturi, butoane sau tastatură. Numerele rămân mascate. Simulatorul de culoare rămâne eliminat.
