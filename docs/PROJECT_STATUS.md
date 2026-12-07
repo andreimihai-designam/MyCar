@@ -1,3 +1,13 @@
+# Starea proiectului — v1.6.0, 2026-12-07
+
+Car Color Studio integrat separat la #color_studio, accesibil în navigarea Module suplimentare, fără cont sau servicii externe. Utilizează toate cele cinci fotografii reale existente, la rezoluție nativă, cu decupaje fără umbre de sol și numere mascate. Măștile validate din galerie sunt reutilizate pentru a proteja emblemele, geamurile, jantele, anvelopele, luminile, grilele și plăcuțele. Corectat rendererul vechi care decupa incorect noile imagini și avea doar patru unghiuri.
+
+Cerc cromatic, luminozitate, selector nativ, HEX validat, șase culori rapide, finisaje lucios/metalic/mat, original, cinci unghiuri, gest de glisare, zoom și tastatură. Nuanța și finisajul sunt salvate separat pe vehicul/preview în setări locale incluse în backup. Lumina și reflexiile fotografice sunt păstrate; rezultatul este orientativ, nu măsurare colorimetrică a vopselei fizice. Nu se pretinde reconstrucție 3D.
+
+Verificări locale: ESLint/TypeScript, 38 teste unitare, build; cele 36 scenarii E2E existente au trecut. Cele trei scenarii noi Studio au trecut după corectarea așteptării din test pentru HEX-ul implicit al galeriei, confirmând cinci unghiuri, finisaj, culoare persistentă după reload, original, separare de galerie și fără overflow la 1440/390/320 px. Capturi desktop/mobil inspectate în docs/previews/color-studio-{desktop,mobile}.png. Publicare și verificare live: în curs.
+
+---
+
 # Starea proiectului — v1.5.1, 2026-12-07
 
 Corectată recolorarea: întregul foreground de caroserie este eligibil pentru vopsea, cu măști explicite pentru piese protejate. Înlăturate excluderile prea mari care lăsau plafon, aripi, praguri sau carcase de oglinzi negre. Emblemele, jantele, anvelopele, geamurile, luminile, grilele și plăcuțele acoperite păstrează culorile originale. Măștile suprapuse sunt aplicate separat, evitând anularea contururilor cu sensuri opuse. Literele cromate din spate sunt protejate pe pixelii lor luminoși, fără dreptunghiuri negre în jur.

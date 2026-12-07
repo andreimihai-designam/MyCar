@@ -1,5 +1,5 @@
 import { photoViews } from "./photo-views";
-import { drawPaintMask } from "./paint-mask";
+import { drawGalleryPaintMask } from "./paint-mask";
 import { recolorPhoto, type PhotoFinish } from "./recolor";
 import type { SceneController } from "./scene";
 export async function createPhotoScene(
@@ -36,14 +36,21 @@ export async function createPhotoScene(
   if (!wc || !mc)
     throw Error("Fotografia nu poate fi procesată în acest browser.");
   const frames = images.map((img, i) => {
-    wc.clearRect(0, 0, 1200, 600);
+    work.width = mask.width = img.naturalWidth;
+    work.height = mask.height = img.naturalHeight;
     wc.drawImage(img, 0, 0);
-    drawPaintMask(mc, photoViews[i].file);
-    return {
-      source: wc.getImageData(0, 0, 1200, 600),
-      mask: mc.getImageData(0, 0, 1200, 600),
-    };
+    const source = wc.getImageData(0, 0, work.width, work.height);
+    drawGalleryPaintMask(
+      mc,
+      photoViews[i].file,
+      work.width,
+      work.height,
+      source,
+    );
+    return { source, mask: mc.getImageData(0, 0, work.width, work.height) };
   });
+  canvas.width = 1800;
+  canvas.height = 1000;
   host.append(canvas);
   const label = document.createElement("p");
   label.className = "paint-angle";
@@ -61,31 +68,37 @@ export async function createPhotoScene(
     if (disposed) return;
     frame = 0;
     const image = frames[index];
+    work.width = image.source.width;
+    work.height = image.source.height;
     wc!.putImageData(
       new ImageData(
         recolorPhoto(image.source.data, image.mask.data, color, finish),
-        1200,
-        600,
+        work.width,
+        work.height,
       ),
       0,
       0,
     );
-    ctx!.clearRect(0, 0, 1200, 600);
+    ctx!.clearRect(0, 0, canvas.width, canvas.height);
     ctx!.save();
-    ctx!.translate(600, 300);
+    ctx!.translate(canvas.width / 2, canvas.height / 2 - 25);
     ctx!.scale(scale, scale);
-    ctx!.drawImage(work, -600, -300);
+    const fit = Math.min(1740 / work.width, 850 / work.height);
+    const w = work.width * fit,
+      h = work.height * fit;
+    ctx!.drawImage(work, -w / 2, -h / 2, w, h);
     ctx!.restore();
     host.dataset.paint = color.toUpperCase();
     host.dataset.finish = finish;
     host.dataset.angle = photoViews[index].file;
-    label.textContent = `${photoViews[index].label} · ${index + 1} / 4 · fotografie reală`;
+    label.textContent = `${photoViews[index].label} · ${index + 1} / ${photoViews.length} · fotografie reală`;
   }
   const schedule = () => {
     if (!disposed && !frame) frame = requestAnimationFrame(render);
   };
   const rotate = (angle: number) => {
-    index = (index + (angle < 0 ? -1 : 1) + 4) % 4;
+    index =
+      (index + (angle < 0 ? -1 : 1) + photoViews.length) % photoViews.length;
     schedule();
   };
   const zoom = (factor: number) => {
