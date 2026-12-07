@@ -129,7 +129,62 @@ export function mountPhotoDashboard(
     native.value = color;
     details.style.setProperty("--paint-color", color);
   }
+  let displayedIndex = 0,
+    slideSerial = 0;
+  const animations = new Set<Animation>();
+  orbit.dataset.transition = "slide";
+  orbit.dataset.animating = "false";
+  function slideTo(current: number, direction: number) {
+    const previous = displayedIndex;
+    displayedIndex = current;
+    if (previous === current) return;
+    const id = ++slideSerial;
+    for (const animation of animations) animation.cancel();
+    animations.clear();
+    const frames = [...root.querySelectorAll<HTMLElement>("[data-frame]")];
+    for (const frame of frames) {
+      delete frame.dataset.sliding;
+      delete frame.dataset.slideOwner;
+    }
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      orbit.dataset.animating = "false";
+      return;
+    }
+    const outgoing = frames[previous],
+      incoming = frames[current];
+    outgoing.dataset.sliding = "true";
+    outgoing.dataset.slideOwner = String(id);
+    orbit.dataset.animating = "true";
+    const timing = { duration: 480, easing: "cubic-bezier(.22,.61,.36,1)" };
+    const out = outgoing.animate(
+      [
+        { transform: "translateX(0)" },
+        { transform: `translateX(${-direction * 110}%)` },
+      ],
+      timing,
+    );
+    const enter = incoming.animate(
+      [
+        { transform: `translateX(${direction * 110}%)` },
+        { transform: "translateX(0)" },
+      ],
+      timing,
+    );
+    animations.add(out);
+    animations.add(enter);
+    void Promise.allSettled([out.finished, enter.finished]).then(() => {
+      animations.delete(out);
+      animations.delete(enter);
+      if (disposed) return;
+      if (outgoing.dataset.slideOwner === String(id)) {
+        delete outgoing.dataset.sliding;
+        delete outgoing.dataset.slideOwner;
+      }
+      if (slideSerial === id) orbit.dataset.animating = "false";
+    });
+  }
   async function show(next: number) {
+    const direction = next >= index ? 1 : -1;
     index = (next + photoViews.length) % photoViews.length;
     const current = index,
       version = ++request;
@@ -150,6 +205,7 @@ export function mountPhotoDashboard(
     root
       .querySelectorAll("[data-photo-index]")
       .forEach((b, i) => b.setAttribute("aria-pressed", String(i === current)));
+    slideTo(current, direction);
     root.querySelector(".photo-caption")!.textContent =
       `${photoViews[current].label} · ${current + 1} / ${photoViews.length}`;
   }
@@ -236,6 +292,9 @@ export function mountPhotoDashboard(
     disposed = true;
     controller.abort();
     painter.dispose();
+    slideSerial++;
+    for (const animation of animations) animation.cancel();
+    animations.clear();
     if (saveTimer) {
       clearTimeout(saveTimer);
       void options.onChange(color, palette).catch(() => {});

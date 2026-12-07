@@ -13,10 +13,7 @@ test("large primary photo, smooth gallery and compact persistent paint palette",
   );
   expect(photoGeometry.quarter.width).toBeGreaterThan(1600);
   const frame = page.locator(".gallery-frame[data-frame=quarter]");
-  const duration = await frame.evaluate(
-    (el) => getComputedStyle(el).transitionDuration,
-  );
-  expect(duration).toContain("0.32s");
+  await expect(orbit).toHaveAttribute("data-transition", "slide");
   await page.locator(".gallery-palette > summary").click();
   await page.getByLabel("Alege culoarea caroseriei").fill("#C72B36");
   await expect(orbit).toHaveAttribute("data-paint", "#C72B36");

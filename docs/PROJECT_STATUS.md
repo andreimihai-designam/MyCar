@@ -1,3 +1,15 @@
+# Starea proiectului — v1.5.1, 2026-12-07
+
+Corectată recolorarea: întregul foreground de caroserie este eligibil pentru vopsea, cu măști explicite pentru piese protejate. Înlăturate excluderile prea mari care lăsau plafon, aripi, praguri sau carcase de oglinzi negre. Emblemele, jantele, anvelopele, geamurile, luminile, grilele și plăcuțele acoperite păstrează culorile originale. Măștile suprapuse sunt aplicate separat, evitând anularea contururilor cu sensuri opuse. Literele cromate din spate sunt protejate pe pixelii lor luminoși, fără dreptunghiuri negre în jur.
+
+PNG-urile au fost refăcute local din sursele originale, cu plăcuțele mascate înainte de export, apoi curățate de umbra de sol și fragmentele izolate de fundal. Contururile anvelopelor în perspectivă sunt trasate separat, pentru păstrarea roților complete. Fără AI, servicii externe sau shadow CSS. Tranziția este acum slider orizontal Web Animations de 480 ms cu direcție înainte/înapoi; gestionează navigarea rapidă, iar reduced-motion schimbă fotografia fără animație.
+
+Verificări finale locale trecute: ESLint/TypeScript, 38 teste unitare, build și 36 scenarii E2E la 1440, 390 și 320 px. Adăugate regresii pentru puncte de caroserie din toate cele cinci vederi în roșu/albastru, identitatea pixelilor protejați (inclusiv embleme și marginile anvelopelor), transparența fostelor umbre de sol, keyframe-uri translateX reale, sens invers și navigare rapidă. Safari/iPhone fizic nu au fost testate. Nicio migrare, ștergere de date sau modificare a cheilor paletei.
+
+Publicare și verificare live: în curs.
+
+---
+
 # Starea proiectului — v1.5.0, 2026-12-07
 
 Prima fotografie este noua vedere frontală în perspectivă furnizată de utilizator. Galerie cu cinci fotografii, mult mărite, încadrate strâns: 1669×867 perspectiva, 1945×775 lateral stânga, 954×757 față, 1935×778 lateral dreapta și 884×740 spate. Folosite sursele originale disponibile la rezoluție mare, fără regenerare AI. Fundalul și umbra dură extrase local prin cod, fără drop-shadow CSS; plăcuțele acoperite înainte de publicare. Măștile de decupaj pot avea mici imperfecțiuni la margini.

@@ -39,7 +39,13 @@ export function createGalleryPainter(root: HTMLElement) {
           throw Error("Browserul nu poate afișa simularea culorii.");
         context.drawImage(image, 0, 0, canvas.width, canvas.height);
         const source = context.getImageData(0, 0, canvas.width, canvas.height);
-        drawGalleryPaintMask(context, angle, canvas.width, canvas.height);
+        drawGalleryPaintMask(
+          context,
+          angle,
+          canvas.width,
+          canvas.height,
+          source,
+        );
         const mask = context.getImageData(0, 0, canvas.width, canvas.height);
         item = { source, mask, canvas, context, hex: "" };
         cache.set(angle, item);

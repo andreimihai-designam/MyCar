@@ -2938,3 +2938,36 @@ dialog {
   min-width: 44px;
   min-height: 44px;
 }
+/* Horizontal slider: frames travel together, without opacity cross-fading. */
+.care-gallery .photo-orbit {
+  overflow: hidden;
+}
+.care-gallery .gallery-frame {
+  opacity: 1;
+  visibility: hidden;
+  transform: translateX(110%);
+  transition: none;
+  will-change: transform;
+}
+.care-gallery .gallery-frame[data-active="true"] {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(0);
+  transition: none;
+  z-index: 2;
+}
+.care-gallery .gallery-frame[data-sliding="true"] {
+  visibility: visible;
+  z-index: 1;
+}
+.care-gallery .photo-orbit > .photo-prev {
+  left: 0;
+}
+.care-gallery .photo-orbit > .photo-next {
+  right: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .care-gallery .gallery-frame {
+    will-change: auto;
+  }
+}
