@@ -72,6 +72,7 @@ let active = "";
 let page = "home";
 let alerts: Recommendation[] = [];
 let query = "";
+let dashboardQuery = "";
 let dateFrom = "";
 let dateTo = "";
 let categoryFilter = "";
@@ -236,151 +237,188 @@ function alertCards(list = alerts) {
     : '<p class="muted">Nu există avertizări pentru datele înregistrate.</p>';
 }
 let disposeStudio: (() => void) | undefined;
+const observationIcon = (index: number) => {
+  const paths = [
+    '<path d="M9 18h21v20H9zM15 18v-6h10v6m5 5 10-7 4 4-11 13M4 23h5m8-1v11m6-11v11"/>',
+    '<path d="M13 18h22v24H13zM18 18v-6h12v6M13 30q5-4 11 0t11 0M24 7V3m-7 5-3-3m17 3 3-3"/>',
+    '<circle cx="24" cy="24" r="17"/><circle cx="24" cy="24" r="6"/><path d="m35 11 7 4v17l-7 4zM16 14l-2 3m17 17-2 2M14 30l2 3m14-19 3 2"/>',
+    '<rect x="6" y="14" width="36" height="27" rx="4"/><path d="M12 14V8h8v6m9 0V8h8v6M13 27h10m-5-5v10m12-5h7"/>',
+  ];
+  return (
+    '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+    paths[index] +
+    "</svg>"
+  );
+};
 function home() {
-  if (!vehicle())
-    return (
-      photoDashboard({ warnings: alerts.length }) +
-      '<section class="welcome setup-card"><p class="eyebrow">JARVIS AUTO · OBSIDIAN EDITION</p><h2>Garajul tău începe aici</h2><p>Adaugă prima mașină. Datele rămân în acest browser; transferul pe alt dispozitiv se face prin backup.</p>' +
-      button("Adaugă vehicul", "add", 'data-kind="vehicles" class="primary"') +
-      '</section><section class="summary-grid">' +
-      stat("Vehicule", "0", "Fără date demonstrative") +
-      stat("Cheltuieli", "0 RON", "Nicio tranzacție") +
-      stat("Documente", "0", "Niciun document") +
-      "</section>"
-    );
-  const v = vehicle()!;
-  const odo = currentOdometer(allReadings());
-  const fuel = consumption(records.fuel_logs);
-  const estimate = records.fuel_estimates
-    .slice()
-    .sort(
-      (a, b) =>
-        b.data.date.localeCompare(a.data.date) ||
-        b.createdAt.localeCompare(a.createdAt),
-    )[0];
+  const v = vehicle();
+  const service = v
+    ? records.service_records
+        .slice()
+        .sort((a, b) => b.data.date.localeCompare(a.data.date))
+    : [];
+  const reading = v ? currentOdometer(allReadings()) : null;
+  const fuel = v ? consumption(records.fuel_logs) : { average: null };
+  const estimate = v
+    ? records.fuel_estimates
+        .slice()
+        .sort(
+          (a, b) =>
+            b.data.date.localeCompare(a.data.date) ||
+            b.createdAt.localeCompare(a.createdAt),
+        )[0]
+    : undefined;
   const liters =
-    estimate && v.data.tank
+    estimate && v?.data.tank
       ? (Number(estimate.data.percentage) * Number(v.data.tank)) / 100
       : null;
   const range =
     liters !== null && fuel.average
       ? Math.floor((liters / fuel.average) * 100)
       : null;
-  const total = records.expenses
-    .filter((x) => x.data.date.startsWith(today().slice(0, 7)))
-    .reduce((s, x) => s + bani(x.data.amount), 0);
-  return (
-    photoDashboard({
-      title: titleOf(v),
-      range,
-      level: estimate?.data.percentage,
-      active: true,
-      warnings: alerts.length,
-    }) +
-    '<div class="toolbar">' +
-    button(
-      "Actualizează km",
-      "add",
-      'data-kind="odometer_logs" class="primary"',
-    ) +
-    button("Verifică lichide", "add", 'data-kind="fluid_checks"') +
-    button("Alimentare", "add", 'data-kind="fuel_logs"') +
-    '</div><section class="summary-grid">' +
-    stat(
-      "Kilometraj înregistrat",
-      odo
-        ? Number(odo.data.odometer).toLocaleString("ro-RO") + " km"
-        : "Necunoscut",
-      odo
-        ? "Citire manuală · " + displayDate(odo.data.date)
-        : "Adaugă o citire",
-    ) +
-    stat(
-      "Nivel estimat",
-      estimate ? estimate.data.percentage + "%" : "Necunoscut",
-      estimate
-        ? "Estimare manuală · " + displayDate(estimate.data.date)
-        : "Nu este telemetrie",
-    ) +
-    stat(
-      "Combustibil estimat",
-      liters === null ? "Necunoscut" : liters.toFixed(1) + " litri",
-      "Calculat din nivelul manual și capacitatea rezervorului",
-    ) +
-    stat(
-      "Autonomie estimată",
-      range === null ? "Necunoscut" : range + " km",
-      "Necesită rezervor, nivel și consum valid",
-    ) +
-    stat(
-      "Consum mediu",
-      fuel.average ? fuel.average.toFixed(2) + " l/100 km" : "Necunoscut",
-      fuel.intervals.length + " intervale plin–plin valide",
-    ) +
-    stat(
-      "Costuri luna curentă",
-      money(total),
-      "Toate cheltuielile înregistrate",
-    ) +
-    stat(
-      "Avertizări",
-      String(alerts.filter((a) => a.priority < 3).length),
-      "Bazate pe observații și termene",
-    ) +
-    '</section><h2>Acte și lichide</h2><section class="detail-grid">' +
-    ["RCA", "ITP", "Rovinietă"]
-      .map((name) => {
-        const doc = records.documents
-          .filter((d) => d.data.name === name)
-          .sort((a, b) =>
-            (b.data.expiry || "").localeCompare(a.data.expiry || ""),
-          )[0];
-        return (
-          '<article class="panel"><h3>' +
-          name +
-          "</h3><p>" +
-          e(
-            doc?.data.expiry
-              ? daysUntil(doc.data.expiry) +
-                  " zile · " +
-                  displayDate(doc.data.expiry)
-              : "Necunoscut",
-          ) +
-          "</p></article>"
-        );
-      })
-      .join("") +
-    ["Ulei motor", "Antigel", "Lichid frână", "Lichid parbriz", "Baterie"]
-      .map((name) => {
-        const check = records.fluid_checks
-          .filter((r) => r.data.fluid === name)
-          .sort(
-            (a, b) =>
-              b.data.date.localeCompare(a.data.date) ||
-              b.createdAt.localeCompare(a.createdAt),
-          )[0];
-        return (
-          '<article class="panel"><h3>' +
-          name +
-          "</h3><p>" +
-          e(check?.data.status || "Necunoscut") +
-          "</p><small>" +
-          e(check ? displayDate(check.data.date) : "Nicio observație") +
-          "</small></article>"
-        );
-      })
-      .join("") +
-    '</section><h2>Prioritățile tale</h2><section class="detail-grid">' +
-    alertCards(alerts.slice(0, 6)) +
-    "</section><h2>Cheltuieli recente</h2>" +
-    listCards(
-      "expenses",
-      records.expenses
-        .slice()
-        .sort((a, b) => b.data.date.localeCompare(a.data.date))
-        .slice(0, 4),
-    )
-  );
+  const plans = v
+    ? records.maintenance_tasks
+        .map((task) => ({
+          task,
+          status: maintenanceStatus(
+            task,
+            reading ? Number(reading.data.odometer) : null,
+          ),
+        }))
+        .sort(
+          (a, b) =>
+            Number(b.status.overdue) - Number(a.status.overdue) ||
+            (a.status.days ?? Infinity) - (b.status.days ?? Infinity),
+        )
+    : [];
+  const next = plans[0];
+  const due = next
+    ? [
+        next.status.dueDate ? displayDate(next.status.dueDate) : "",
+        next.status.km !== null
+          ? next.status.km.toLocaleString("ro-RO") + " km rămași"
+          : "",
+      ]
+        .filter(Boolean)
+        .join(" · ")
+    : "";
+  const maintenance = next
+    ? '<h3 class="care-plan-title">' +
+      navIcon("service_records") +
+      e(titleOf(next.task)) +
+      '</h3><p class="muted">' +
+      e(
+        due ||
+          "Completează intervalul și ultima efectuare pentru calculul termenului.",
+      ) +
+      '</p><div class="care-plan-meta"><span>Cost estimat<strong>' +
+      e(
+        next.task.data.estimatedCost
+          ? money(bani(next.task.data.estimatedCost))
+          : "Necunoscut",
+      ) +
+      "</strong></span><span>Stare<strong>" +
+      e(
+        next.status.overdue
+          ? "Termen depășit"
+          : due
+            ? "Planificată"
+            : "Date incomplete",
+      ) +
+      '</strong></span></div><a class="care-more" href="#maintenance_tasks">Detalii întreținere →</a>'
+    : undefined;
+  const history = service.length
+    ? '<div class="care-table-wrap"><table class="care-table"><thead><tr><th>Data</th><th>Intervenție</th><th>Atelier</th><th>Cost</th></tr></thead><tbody>' +
+      service
+        .slice(0, 5)
+        .map(
+          (row) =>
+            "<tr><td>" +
+            displayDate(row.data.date) +
+            "</td><td>" +
+            e(row.data.description) +
+            "</td><td>" +
+            e(row.data.workshop || "Neînregistrat") +
+            "</td><td>" +
+            e(
+              row.data.partsCost || row.data.laborCost
+                ? money(recordCost("service_records", row))
+                : "Neînregistrat",
+            ) +
+            "</td></tr>",
+        )
+        .join("") +
+      "</tbody></table></div>"
+    : undefined;
+  const observations = ["Ulei motor", "Antigel", "Lichid frână", "Baterie"]
+    .map((name, i) => {
+      const check = v
+        ? records.fluid_checks
+            .filter((r) => r.data.fluid === name)
+            .sort(
+              (a, b) =>
+                b.data.date.localeCompare(a.data.date) ||
+                b.createdAt.localeCompare(a.createdAt),
+            )[0]
+        : undefined;
+      return (
+        '<article><div class="care-part-icon">' +
+        observationIcon(i) +
+        "</div><h3>" +
+        name +
+        "</h3><p>" +
+        e(check?.data.status || "Necunoscut") +
+        "</p><small>" +
+        e(check ? displayDate(check.data.date) : "Nicio observație") +
+        "</small></article>"
+      );
+    })
+    .join("");
+  const setup = !v
+    ? '<section class="care-setup"><div><h2>Garajul tău începe aici</h2><p>Adaugă prima mașină. Datele rămân în acest browser; transferul se face prin backup.</p></div>' +
+      button("Adaugă vehicul", "add", 'data-kind="vehicles" class="primary"') +
+      "</section>"
+    : "";
+  const total = v
+    ? records.expenses
+        .filter((x) => x.data.date.startsWith(today().slice(0, 7)))
+        .reduce((sum, x) => sum + bani(x.data.amount), 0)
+    : 0;
+  return photoDashboard({
+    title: v ? titleOf(v) : undefined,
+    active: !!v,
+    warnings: alerts.length,
+    range,
+    level: estimate?.data.percentage,
+    lastService: service[0] ? displayDate(service[0].data.date) : undefined,
+    serviceCount: service.length,
+    mileage: reading
+      ? Number(reading.data.odometer).toLocaleString("ro-RO") + " km"
+      : undefined,
+    maintenance,
+    history,
+    observations,
+    setup,
+    modules: nav(secondary),
+    expenses:
+      "<article><span>Costuri luna curentă</span><strong>" +
+      money(total) +
+      "</strong></article>",
+    vehicleTabs: vehicles
+      .filter((x) => !x.archived)
+      .map(
+        (x) =>
+          '<button type="button" data-action="select" data-id="' +
+          x.id +
+          '" aria-pressed="' +
+          String(x.id === active) +
+          '">' +
+          navIcon("home") +
+          e(titleOf(x)) +
+          "</button>",
+      )
+      .join(""),
+  });
 }
 function listCards(kind: string, rows: Entity[]) {
   if (!rows.length)
@@ -794,7 +832,7 @@ async function render() {
     app.innerHTML =
       '<aside class="sidebar"><a href="#home" class="brand"><span class="brand-icon">J</span><span>JARVIS <b>AUTO</b><small>OBSIDIAN EDITION</small></span></a><p class="nav-label">SPAȚIUL TĂU AUTO</p><nav class="desktop-nav" aria-label="Navigare principală">' +
       nav(modules) +
-      '</nav><div class="sidebar-foot">Date locale · v1.3.1<small>Fără cont. Backup manual.</small></div></aside><div class="workspace"><header><label class="vehicle-select">Vehicul activ<select id="active-vehicle"><option value="">Selectează vehicul</option>' +
+      '</nav><div class="sidebar-foot">Date locale · v1.4.0<small>Fără cont. Backup manual.</small></div></aside><div class="workspace"><header><label class="vehicle-select">Vehicul activ<select id="active-vehicle"><option value="">Selectează vehicul</option>' +
       vehicles
         .map(
           (v) =>
@@ -821,7 +859,7 @@ async function render() {
       e(label) +
       '</h1><p class="muted">Date introduse manual · ' +
       (navigator.onLine ? "Salvare locală" : "Mod offline") +
-      '</p></div><span class="phase-label">Obsidian · v1.3.1</span></div><nav class="secondary-nav" aria-label="Module suplimentare">' +
+      '</p></div><span class="phase-label">Obsidian · v1.4.0</span></div><nav class="secondary-nav" aria-label="Module suplimentare">' +
       nav(secondary) +
       "</nav>" +
       content() +
@@ -1112,6 +1150,14 @@ async function action(target: HTMLElement) {
   }
 }
 function bind() {
+  document
+    .querySelector<HTMLFormElement>("#dashboard-search")
+    ?.addEventListener("submit", (event) => {
+      event.preventDefault();
+      dashboardQuery =
+        document.querySelector<HTMLInputElement>("#dashboard-query")!.value;
+      location.hash = "service_records";
+    });
   document.querySelectorAll<HTMLElement>("[data-action]").forEach((el) =>
     el.addEventListener("click", () => {
       void action(el).catch(reportError);
@@ -1189,7 +1235,8 @@ function bind() {
   });
 }
 window.addEventListener("hashchange", () => {
-  query = "";
+  query = dashboardQuery;
+  dashboardQuery = "";
   dateFrom = "";
   dateTo = "";
   categoryFilter = "";

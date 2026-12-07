@@ -1,3 +1,15 @@
+# Starea proiectului — v1.4.0, 2026-12-07
+
+Dashboard și temă refăcute după referința aleasă: bleumarin închis, contururi albastre, meniu lateral cu pictograme, galerie Golf VI în stânga și rezumat service/întreținere în dreapta, istoric și observații manuale dedesubt. Paleta se aplică și formularelor/modulelor existente. Funcția 360° și gestul de rotire sunt retrase; imaginile existente sunt selectate prin miniaturi, butoane sau tastatură. Numerele rămân mascate. Simulatorul de culoare rămâne eliminat.
+
+Ultimul service, numărul intervențiilor, kilometrajul, costurile și observațiile vin din IndexedDB. Întreținerea cu termen depășit are prioritate în card. Nu se inventează date, furnizori sau scoruri de sănătate. Căutarea din bara superioară deschide istoricul service filtrat. Selectarea vehiculului, adăugarea unei intervenții și accesul la toate modulele sunt funcționale. Nicio modificare a schemei sau ștergere de date.
+
+Verificări locale: ESLint/TypeScript, 38 teste Vitest, build și 27 scenarii E2E la 1440, 390 și 320 px trecute; 6 verificări suplimentare pentru ultimele detalii vizuale și căutare trecute. Galeria, numerele mascate, lipsa depășirilor orizontale, axe fără încălcări serious/critical, CRUD, backup/restore, offline și căutarea cu un service creat în test au trecut. Capturi inspectate vizual pe desktop și mobil. iPhone fizic/Safari nu au fost testate.
+
+Publicare și verificare live: în curs.
+
+---
+
 # Starea proiectului — v1.3.1, 2026-12-05
 
 Secțiunea pliabilă Simulator de culoare a fost eliminată din Acasă la cererea utilizatorului. Inițializarea simulatorului și importul lui în dashboard au fost eliminate; fotografiile principale și gesturile lor sunt păstrate. Setările anterioare din IndexedDB nu sunt șterse. Scenariile E2E pentru interfața retrasă au fost eliminate; verificarea existentă a dashboardului confirmă lipsa secțiunii. Codul și documentația anterioare sunt păstrate ca istoric.

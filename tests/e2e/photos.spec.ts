@@ -1,6 +1,6 @@
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
-test("real photos cycle with swipe, keyboard and buttons, with private plates and offline caching", async ({
+test("real photo gallery uses thumbnails, keyboard and buttons, with private plates and offline caching", async ({
   page,
   context,
 }, info) => {
@@ -22,37 +22,15 @@ test("real photos cycle with swipe, keyboard and buttons, with private plates an
   );
   expect(await page.locator(".car-studio").count()).toBe(0);
   await expect(page.locator(".color-simulator")).toHaveCount(0);
-  const box = (await orbit.boundingBox())!;
-  await page.mouse.move(box.x + box.width * 0.7, box.y + box.height * 0.5);
-  await page.mouse.down();
-  await page.mouse.move(box.x + box.width * 0.3, box.y + box.height * 0.5, {
-    steps: 10,
-  });
-  await page.mouse.up();
+  await page.getByRole("button", { name: "Față", exact: true }).click();
   await expect(orbit).toHaveAttribute("data-view", "front");
-  await page.getByRole("button", { name: "Unghiul următor" }).click();
+  await page.getByRole("button", { name: "Fotografia următoare" }).click();
   await expect(orbit).toHaveAttribute("data-view", "right");
   await orbit.focus();
   await page.keyboard.press("ArrowRight");
   await expect(orbit).toHaveAttribute("data-view", "rear");
   await page.keyboard.press("ArrowRight");
   await expect(orbit).toHaveAttribute("data-view", "left");
-  const touch = await context.newCDPSession(page);
-  const touchY = box.y + box.height * 0.5;
-  await touch.send("Input.dispatchTouchEvent", {
-    type: "touchStart",
-    touchPoints: [{ x: box.x + box.width * 0.7, y: touchY }],
-  });
-  await touch.send("Input.dispatchTouchEvent", {
-    type: "touchMove",
-    touchPoints: [{ x: box.x + box.width * 0.3, y: touchY + 3 }],
-  });
-  await touch.send("Input.dispatchTouchEvent", {
-    type: "touchEnd",
-    touchPoints: [],
-  });
-  await touch.detach();
-  await expect(orbit).toHaveAttribute("data-view", "front");
   for (const name of ["front", "rear"]) {
     const pixels = await page.evaluate(async (name) => {
       const img = new Image();
@@ -87,7 +65,7 @@ test("real photos cycle with swipe, keyboard and buttons, with private plates an
     ),
   ).toBe(true);
   expect(external).toEqual([]);
-  await page.locator(".photo-dashboard").screenshot({
+  await page.locator(".care-dashboard").screenshot({
     path: info.outputPath("photo-dashboard.png"),
     style: "#toast { visibility: hidden !important; }",
   });

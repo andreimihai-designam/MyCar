@@ -18,3 +18,6 @@ Utilizatorul cere aceleași fotografii reale și în simulatorul de culoare. În
 
 ## Ajustare autorizată — v1.3.1
 Utilizatorul a indicat eliminarea întregii secțiuni pliabile Simulator de culoare. Aceasta nu mai este afișată sau inițializată. Fotografiile principale și restul aplicației rămân disponibile. Setările salvate anterior nu sunt șterse.
+
+## Design aprobat — v1.4.0, 2026-12-07
+Utilizatorul a ales referința Carcare: fundal bleumarin închis, carduri cu contur albastru discret, meniu lateral cu pictograme, card principal cu fotografiile Golf VI și rezumat service în dreapta; istoric service și observații dedesubt. Se renunță explicit la funcția 360°. Cele patru imagini deja mascate sunt o galerie statică cu miniaturi, butoane și tastatură, fără gest de rotire sau tranziții care pretind unghiuri intermediare. Tema nouă înlocuiește paleta Obsidian anterioară. Se păstrează arhitectura locală și toate modulele de date. Căutarea din dashboard filtrează istoricul de service. Fără conturi, furnizori externi, rezervări online sau indicatori de uzură inventați; cardurile folosesc observațiile și termenele înregistrate.

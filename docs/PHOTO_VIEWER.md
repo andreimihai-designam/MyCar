@@ -1,3 +1,7 @@
+# Actualizare v1.4.0
+
+Din 2026-12-07, imaginile formează o galerie statică cu miniaturi, butoane și taste. Fără 360°, glisare sau gest de rotire. Simulatorul de culoare a fost eliminat în v1.3.1. Descrierea de mai jos păstrează istoricul implementării.
+
 # Fotografii reale — v1.2.0
 
 Ecranul principal urmează compoziția referinței furnizate: nume centrat, autonomie și procent manual, mașina în zona centrală, fundal cu lumină caldă/rece și acțiuni din aplicație.
