@@ -6,7 +6,7 @@ PNG-urile au fost refăcute local din sursele originale, cu plăcuțele mascate 
 
 Verificări finale locale trecute: ESLint/TypeScript, 38 teste unitare, build și 36 scenarii E2E la 1440, 390 și 320 px. Adăugate regresii pentru puncte de caroserie din toate cele cinci vederi în roșu/albastru, identitatea pixelilor protejați (inclusiv embleme și marginile anvelopelor), transparența fostelor umbre de sol, keyframe-uri translateX reale, sens invers și navigare rapidă. Safari/iPhone fizic nu au fost testate. Nicio migrare, ștergere de date sau modificare a cheilor paletei.
 
-Publicare și verificare live: în curs.
+Publicare v1.5.1 finalizată: commit d04f3e13ccb6668873bd226666a1aaa17361f00b, [GitHub Actions 47911106513](https://github.com/andreimihai-designam/MyCar/actions/runs/47911106513), build și deploy success, inclusiv suita E2E. Trei verificări suplimentare live au trecut pe desktop (1440 px), tabletă (900 px) și mobil (390 px): versiunea, caroserie recolorată, pixelii emblemei/jantei/anvelopelor/plăcuței identici cu originalul, transparența fostelor umbre, slider înainte/înapoi și lipsa depășirilor orizontale. Capturile live roșii au fost inspectate vizual și salvate în docs/previews/body-only-red-desktop.png și body-only-red-mobile.png.
 
 ---
 
