@@ -6,7 +6,7 @@ Tranziție prin estompare de 320 ms, fără pretinsă rotire; se așteaptă deco
 
 Verificări locale: ESLint/TypeScript, 38 teste Vitest, build și 30 scenarii Playwright trecute; 6 verificări suplimentare de galerie/paletă și 3 pentru ultimele măști și marginile roților au trecut. Verificate prima fotografie și rezoluția, măștile opace ale numerelor pe trei vederi, schimbarea vizuală la recolorare, regenerarea și persistența paletei, revenirea la original, reduced-motion, axe, offline și lipsa depășirilor orizontale. Capturi inspectate. Cache offline aproximativ 7,85 MiB, pentru cele cinci PNG clare și resursele aplicației. Nu este testat pe iPhone fizic/Safari.
 
-Publicare și verificare live: în curs.
+Publicare v1.5.0 finalizată: commit 302ae90183d6d2ea31ad60fc160a8b4f37035fbd, [GitHub Actions 47902212871](https://github.com/andreimihai-designam/MyCar/actions/runs/47902212871), build/deploy success și 30/30 scenarii E2E trecute în CI. Workflow-ul existent a fost declanșat manual după ce push-ul nu a generat o rulare. Trei verificări suplimentare live au trecut pe desktop, tabletă și mobil: prima imagine quarter de 1669 px, lipsa drop-shadow, paletă/regenerare, mască opacă pe număr, culoare păstrată la schimbarea imaginii și după reload, fără depășiri orizontale. Capturile originale și cu paletă au fost inspectate vizual și salvate în docs/previews/large-gallery-{desktop,mobile,palette}.png.
 
 ---
 
